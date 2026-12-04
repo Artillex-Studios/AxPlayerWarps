@@ -1,39 +1,41 @@
-name: AxPlayerWarps
+name: JiuJiuWarps
 version: '${project.version}'
-main: com.artillexstudios.axplayerwarps.AxPlayerWarps
+main: com.artillexstudios.jiujiuwarps.JiuJiuWarps
 api-version: '1.20'
 folia-supported: true
 
 permissions:
-  axplayerwarps.open:
+  jiujiuwarps.help:
     default: true
-  axplayerwarps.use:
+  jiujiuwarps.open:
     default: true
-  axplayerwarps.delete:
+  jiujiuwarps.use:
     default: true
-  axplayerwarps.edit:
+  jiujiuwarps.delete:
     default: true
-  axplayerwarps.info:
+  jiujiuwarps.edit:
     default: true
-  axplayerwarps.open.other:
-    default: op
-  axplayerwarps.create:
+  jiujiuwarps.info:
     default: true
-  axplayerwarps.warps.1:
+  jiujiuwarps.open.other:
+    default: op
+  jiujiuwarps.create:
     default: true
-  axplayerwarps.delay-bypass:
+  jiujiuwarps.warps.1:
+    default: true
+  jiujiuwarps.delay-bypass:
     default: op
-  axplayerwarps.admin.help:
+  jiujiuwarps.admin.help:
     default: op
-  axplayerwarps.admin.reload:
+  jiujiuwarps.admin.reload:
     default: op
-  axplayerwarps.admin.delete:
+  jiujiuwarps.admin.delete:
     default: op
-  axplayerwarps.admin.setowner:
+  jiujiuwarps.admin.setowner:
     default: op
-  axplayerwarps.admin.converter:
+  jiujiuwarps.admin.converter:
     default: op
-  axplayerwarps.admin.bypass:
+  jiujiuwarps.admin.bypass:
     default: op
 
 softdepend:

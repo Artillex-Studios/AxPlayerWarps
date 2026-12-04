@@ -2,11 +2,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.artillexstudios</groupId>
-    <artifactId>AxPlayerWarps</artifactId>
-    <version>1.19.0</version>
+    <artifactId>JiuJiuWarps</artifactId>
+    <version>1.19.1-jiujiu.1</version>
     <packaging>jar</packaging>
 
-    <name>AxPlayerWarps</name>
+    <name>JiuJiuWarps</name>
 
     <properties>
         <java.version>21</java.version>
@@ -15,6 +15,7 @@
 
     <build>
         <defaultGoal>clean package</defaultGoal>
+        <finalName>JiuJiuWarps</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -43,35 +44,35 @@
                             <relocations>
                                 <relocation>
                                     <pattern>com.artillexstudios.axapi</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.axapi</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.axapi</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>org.bstats</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.bstats</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.bstats</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>com.artillexstudios.axguiframework</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.gui</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.gui</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>revxrsal.commands</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.lamp</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.lamp</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>com.zaxxer.hikari</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.hikari</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.hikari</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>com.artillexstudios.axintegrations</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.axintegrations</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.axintegrations</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>com.mysql</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.mysql</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.mysql</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>org.postgresql</pattern>
-                                    <shadedPattern>com.artillexstudios.axplayerwarps.libs.postgresql</shadedPattern>
+                                    <shadedPattern>com.artillexstudios.jiujiuwarps.libs.postgresql</shadedPattern>
                                 </relocation>
                             </relocations>
                         </configuration>
@@ -88,6 +89,7 @@
     </build>
 
     <repositories>
+        <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
         <repository>
             <id>Artillex-Studios</id>
             <url>https://repo.artillex-studios.com/releases/</url>
@@ -123,10 +125,12 @@
     </repositories>
 
     <dependencies>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version><scope>test</scope></dependency>
+        <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.18.0</version><scope>test</scope></dependency>
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>1.20.2-R0.1-SNAPSHOT</version>
+            <groupId>dev.folia</groupId>
+            <artifactId>folia-api</artifactId>
+            <version>26.2.build.7-beta</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -170,7 +174,7 @@
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
             <version>7.1.0</version>
-            <scope>provided</scope>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.xerial</groupId>
@@ -182,12 +186,12 @@
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <version>2.1.214</version>
-            <scope>provided</scope>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>net.kyori</groupId>
             <artifactId>adventure-api</artifactId>
-            <version>4.26.1</version>
+            <version>5.2.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -206,7 +210,7 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-collections4</artifactId>
             <version>4.5.0-M2</version>
-            <scope>provided</scope>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>com.artillexstudios.axintegrations</groupId>

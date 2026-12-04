@@ -1,4 +1,4 @@
-# DOCUMENTATION: https://docs.artillex-studios.com/axplayerwarps.html
+# 文档： https://docs.artillex-studios.com/axplayerwarps.html
 
 # you can create your own currencies by using placeholders
 # make sure that none of the placeholders have any formatting on them
@@ -24,5 +24,5 @@ placeholder-currencies:
 # - you can enable as many currencies as you want, just add the sections the same way as in the example
 currencies:
 
-# do not change this
+# 配置版本，请勿手动修改。
 version: 2

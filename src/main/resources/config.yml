@@ -1,12 +1,12 @@
-# DOCUMENTATION: https://docs.artillex-studios.com/axplayerwarps.html
+# 文档： https://docs.artillex-studios.com/axplayerwarps.html
 
-prefix: "<gradient:#33EEBB:#3388BB><b>AxPlayerWarps</b></gradient> &7» "
+prefix: "<gradient:#33EEBB:#3388BB><b>JiuJiuWarps</b></gradient> &7» "
 
 database:
-  # options: h2, mysql, postgresql
+  # 数据库类型，可选h2、mysql、postgresql；本维护版已验证H2。
   type: "h2"
 
-  # you only need to touch these when using mysql or postgresql
+  # 以下连接设置仅用于MySQL或PostgreSQL；外部数据库需单独验收。
   address: 127.0.0.1
   port: 3306
   database: admin
@@ -19,116 +19,106 @@ database:
     keepalive-time: 0
     connection-timeout: 5000
 
-# you must define at least 1
-# requires a restart to update
+# 至少保留一个主指令别名。
+# 修改后需重启。
 main-command-aliases:
-  - "axplayerwarps"
-  - "axpw"
-  - "pw"
-  - "playerwarps"
-  - "playerwarp"
-  - "pwarp"
-  - "pwarps"
+  - "jiujiuwarps"
+  - "jjwarps"
 
-# requires a restart to update
+# 管理命令别名，修改后需重启。
 admin-command-aliases:
-  - "axplayerwarpsadmin"
-  - "axpwadmin"
-  - "pwadmin"
-  - "playerwarpsadmin"
-  - "playerwarpadmin"
-  - "pwarpadmin"
-  - "pwarpsadmin"
+  - "jiujiuwarpsadmin"
+  - "jjwarpsadmin"
 
-# should the Brigadier command parser be used? it is more strict, provides better colors/errors for command parameters
-# you should keep this disabled if you want the /pw <warp> to work or if you have warp names with unicode characters that Brigadier considers invalid (you can still wrap them in quotes "" to use them if necessary)
-# requires a restart to update
+# 是否使用更严格的Brigadier指令解析与参数提示。
+# 使用直接传送或包含特殊字符的名称时建议关闭；必要时给名称加英文双引号。
+# 修改后需重启。
 enable-brigadier-support: false
 
-# how often should players be able to refresh guis?
-# this doesn't impact performance too much, however you should not set it too low
-gui-refresh-cooldown-milliseconds: 100
+# 玩家刷新界面的最短间隔，单位毫秒。
+# 不建议设置过低，以免频繁创建展示物品。
+gui-refresh-cooldown-milliseconds: 500
 
-# how many threads should the plugin use to load gui items?
-# you can tweak this to your server size, most servers are fine with a single thread, and large servers might need more, 2 is a good middle ground for most servers
-# changes will only take effect after a restart
+# 后台菜单筛选与排序线程数，范围1～8。
+# 通常保持2；展示物品仍在玩家所属线程生成。
+# 修改后需重启。
 gui-loading-threads: 2
 
 warp-creation-cost:
-  # should creating warps cost money?
+  # 创建传送点是否收费。
   enabled: false
-  # ask player for a confirmation to make sure
-  # that they are aware of the price of the warp creation
+  # 是否要求玩家重复执行指令确认费用。
+  # 确认有效期为10秒。
   confirm: true
-  # price of creation
+  # 创建费用，建议使用非负有限数值。
   price: 1000
-  # currencies are defined in the currencies.yml
+  # 货币类型须与currencies.yml中的集成一致。
   currency: Vault
 
 warp-naming:
-  # if enabled, for example "myWarp" and "mywarp" will be considered as separate warps
+  # 是否区分名称大小写；开启后myWarp与mywarp是不同名称。
   case-sensitive: false
-  # allowing spaces might make it hard to tab complete warps
+  # 是否允许空格；开启后可能影响指令补全。
   allow-spaces: false
-  # only allow certain characters to be used in warp names
+  # 是否仅允许下列字符。
   allowed-characters:
     enabled: true
-    # list of allowed characters, without any separator
+    # 允许字符直接连写，不加分隔符。
     list: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-"
   length:
     min: 1
     max: 16
-  # blacklisted warp names
-  # some supported regex: (optional)
-  # - 'name' #  only 'name' is disallowed
-  # - 'name*' #  disallows text starting with 'name'
-  # - '*name' #  disallows text ending with 'name'
-  # - '*name*' #  disallows text containing 'name'
+  # 禁止使用的名称。
+  # 可使用下列通配符写法：
+  # - 'name' # 仅禁止完全相同的名称
+  # - 'name*' # 禁止此前缀
+  # - '*name' # 禁止此后缀
+  # - '*name*' # 禁止包含此文字
   disallowed:
     - "*banned_warp_name*"
 
-# worlds where creating warps is disallowed
-# you can use the regex options from the section above (warp-naming.disallowed)
+# 禁止创建传送点的世界。
+# 支持上方warp-naming.disallowed相同的通配符。
 disallowed-worlds:
   - "blacklisted_world_name"
 
-# which material should we use if the player doesn't define an icon for their warp?
-# PLAYER_HEAD will default to the owner's skull (note: sometimes it may not load)
+# 未指定图标时使用的默认材质。
+# PLAYER_HEAD使用在线采集的主人皮肤；缺少皮肤时显示默认头颅。
 default-material: "PLAYER_HEAD"
 
-# should warp location be checked to see if they are unsafe?
+# 是否检查目的地脚下、脚部与头部方块的安全性。
 check-unsafe-warps: true
 
-# how much time do players have to confirm if a warp is unsafe or paid
+# 危险或付费传送的确认时限，单位毫秒，最多保留5分钟。
 confirmation-milliseconds: 10000
 
-# how many seconds before the player gets teleported?
-# if they move, the teleport will be cancelled
-# you can bypass this with the axplayerwarps.delay-bypass permission
+# 传送等待秒数。
+# 等待时移动将取消传送。
+# jiujiuwarps.delay-bypass权限可跳过等待。
 teleport-delay-seconds: 3
 
 warp-description:
-  # how many line of description can players write for their pwarp?
+  # 描述最多行数。
   max-lines: 3
-  # how many characters can a description line be at most?
+  # 描述每行最多字符数。
   max-line-length: 50
   default: "No description provided."
 
-# example values: categories, warps
-# if you want to disable categories, make sure to change this to warps
+# 默认界面，可选categories（分类）或warps（全部传送点）。
+# 不使用分类时设为warps。
 default-gui: "categories"
 
-# commands that will be run when a player teleports to a warp
-# you can use all warp placeholders (like %name%, %x%, %y%, %x%, etc..) and %player% for the player's name
-# example:
+# 成功传送后由控制台执行的指令，不写开头斜杠。
+# 支持传送点占位符及玩家名%player%。
+# 示例：
 # - "say %player% teleported to the %name% player warp!"
-# make sure to remove the [] to enable this feature
+# 添加指令时将空列表[]改为下方列表形式。
 teleport-commands: []
 
-# to disable categories you can set this to []
-# also make sure to remove the category selector from the gui
+# 设为空列表[]可禁用分类。
+# 同时在界面配置中取消分类选择按钮。
 #
-# you can add/remove categories here
+# 可在此增加或删除分类。
 categories:
   building:
     name: "Building"
@@ -147,11 +137,11 @@ categories:
   other:
     name: "Other"
 
-# this is all the possible sorting that you can enable/disable
-# forwards: it goes in the original direction, for example forwards rating = it will go from the highest rating to the lowest rating
-# backwards: it goes in the opposite direction, for example backwards rating = it will go from the lowest rating to the highest rating
-# if you disable any of them, it will not show up in the sorting button
-# you can define the default by setting default to true, NOTE that only 1 sorting can be the default!
+# 可用排序方式及各自开关。
+# forwards为正向排序，例如评分从高到低。
+# backwards为反向排序，例如评分从低到高。
+# 关闭后不再出现在排序切换中。
+# 仅一个排序项可设default: true作为默认。
 sorting:
   alphabetical:
     forwards:
@@ -205,27 +195,35 @@ sorting:
       name: "Oldest"
 
 # https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/text/SimpleDateFormat.html
-# some examples:
-# - day/month/year (most used) format: dd/MM/yyyy hh:mm:ss
-# - month/day/year (usa) format: MM/dd/yyyy h:mm:ss a
-# - year/month/day (default) format: yyyy/MM/dd hh:mm:ss
+# 日期格式示例：
+# - 日/月/年：dd/MM/yyyy HH:mm:ss
+# - 月/日/年：MM/dd/yyyy h:mm:ss a
+# - 年/月/日：yyyy/MM/dd HH:mm:ss
 date-format: "yyyy/MM/dd HH:mm:ss"
 
-# 1 - HH:MM:SS, for example 01:25:35
-# 2 - short format, for example 20m
-# 3 - text format, for example 01h 25m 35s
+# 1：时:分:秒，例如01:25:35。
+# 2：简短格式，例如20m。
+# 3：文字格式，例如01h 25m 35s。
 timer-format: 1
 
-# should be plugin notify you if there is a new update?
+# 保留上游配置兼容项；本维护版已关闭原版更新通知。
 update-notifier:
-  # if enabled, it will display the message in the console
+  # 原版控制台通知选项，本维护版不启用。
   enabled: true
-  # if enabled, it will broadcast the update message to all players who have the <plugin-name>.update-notify permission
+  # 原版登录通知选项，本维护版不启用。
   on-join: true
 
-# prints out a lot of random information about the plugin in the console
-# only use if the developers ask you for this
+# 是否输出详细调试日志。
+# 仅排查问题时开启。
 debug: false
 
-# do not change this
+# 配置版本，请勿手动修改。
 version: 9
+# 性能保护：队列满时拒绝新请求，不在玩家区域线程等待。修改容量后需重启。
+performance:
+  # 数据库待执行任务容量，范围64～65536。
+  database-queue-capacity: 8192
+  # GUI排序任务容量，范围16～4096；每名玩家只保留最新加载。
+  gui-queue-capacity: 256
+  # 请求过多时的彩色玩家提示。
+  busy-message: "&c操作繁忙，请稍后再试。"
