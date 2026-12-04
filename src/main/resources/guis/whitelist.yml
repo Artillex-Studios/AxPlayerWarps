@@ -1,7 +1,7 @@
 # 文档： https://docs.artillex-studios.com/axplayerwarps.html
 # 物品配置文档： https://docs.artillex-studios.com/item-builder.html
 
-title: "&0&lJiuJiuWarps > &8Editing %warp%"
+title: "&0&l啾啾传送点 · &8白名单 · %warp%"
 # 界面行数，可选1～6。
 rows: 5
 # 每页显示的传送点数量，不应超过界面可用槽位。
@@ -17,11 +17,11 @@ whitelisted:
   material: WHITE_CANDLE
   name: "&#33EEBB&l%player%"
   lore:
-    - "&#AAAAAAThis player is whitelisted!"
+    - "&#AAAAAA此玩家已加入白名单。"
     - " "
-    - "&#33EEBBSince: &#BBFFDD%added-date%"
+    - "&#33EEBB加入时间： &#BBFFDD%added-date%"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDRemove From Whitelist"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD移出白名单"
 
 # 可添加装饰项，使用互不冲突的槽位。
 filler:
@@ -36,27 +36,27 @@ filler:
 add:
   slot: 0
   # 以下名称使用小型大写装饰字符。
-  name: "&#33EEBB&lᴡʜɪᴛᴇʟɪsᴛ ᴘʟᴀʏᴇʀ"
+  name: "&#33EEBB&l添加白名单"
   type: NAME_TAG
   lore:
-    - "&#AAAAAAWhitelisted players can use your warp"
-    - "&#AAAAAAwhen it is set to the whitelisted access mode!"
+    - "&#AAAAAA设为白名单模式时，"
+    - "&#AAAAAA仅白名单内的玩家可以使用。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDAdd Player to Whitelist"
-    - "&#33EEBB&lShift + Right Click &#DDDDDD» &#BBFFDDClear Whitelist"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD添加白名单玩家"
+    - "&#33EEBB&l蹲下 + 右键 &#DDDDDD» &#BBFFDD清空白名单"
   actions:
     - "[SOUND] ui.button.click|1|1"
 
 back:
   slot: 8
-  name: "&#33EEBB&lʙᴀᴄᴋ"
+  name: "&#33EEBB&l返回"
   type: BARRIER
   lore:
     - " "
-    - " &fClick here to go back"
-    - " &fto the previous menu!"
+    - " &f点击返回"
+    - " &f上一级菜单。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDBack to the Main Menu"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD返回上一级"
   actions:
     - "[BACK]"
     - "[SOUND] ui.button.click|1|1"
@@ -64,13 +64,13 @@ back:
 previous-page:
   slot: 39
   material: "ARROW"
-  name: "&#33EEBB&lᴘʀᴇᴠɪᴏᴜs ᴘᴀɢᴇ"
+  name: "&#33EEBB&l上一页"
   lore:
     - " "
-    - " &fClick here to go back"
-    - " &fto the previous page!"
+    - " &f点击返回"
+    - " &f上一页。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDPrevious Page"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD上一页"
   actions:
     - "[SOUND] ui.button.click|1|1"
     - "[PAGE] previous"
@@ -78,13 +78,13 @@ previous-page:
 refresh:
   slot: 40
   material: "SUNFLOWER"
-  name: "&#33EEBB&lʀᴇғʀᴇsʜ"
+  name: "&#33EEBB&l刷新"
   lore:
     - " "
-    - " &fClick here to"
-    - " &frefresh the page!"
+    - " &f点击"
+    - " &f刷新当前页面。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDRefresh Page"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD刷新页面"
   actions:
     - "[SOUND] ui.button.click|1|1"
     - "[REFRESH]"
@@ -92,13 +92,13 @@ refresh:
 next-page:
   slot: 41
   material: "ARROW"
-  name: "&#33EEBB&lɴᴇxᴛ ᴘᴀɢᴇ"
+  name: "&#33EEBB&l下一页"
   lore:
     - " "
-    - " &fClick here to go"
-    - " &fto the next page!"
+    - " &f点击前往"
+    - " &f下一页。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDNext Page"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD下一页"
   actions:
     - "[SOUND] ui.button.click|1|1"
     - "[PAGE] next"
@@ -106,7 +106,7 @@ next-page:
 #decoration-example:
 #  slot: 10
 #  type: STONE
-#  name: "&eDecoration!"
+#  name: "&e装饰示例"
 #  actions:
 #    - "[MENU] close"
-#    - "[MESSAGE] &#FF0000Message"
+#    - "[MESSAGE] &#FF0000提示示例"

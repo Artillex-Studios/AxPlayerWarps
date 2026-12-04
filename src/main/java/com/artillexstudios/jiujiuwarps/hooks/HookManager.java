@@ -76,12 +76,12 @@ public class HookManager {
                             if (CURRENCIES.getSection(route) == null) {
                                 CURRENCIES.set("%s.register".formatted(route), true);
                                 if (!multiCurrency) {
-                                    CURRENCIES.set("%s.name".formatted(route), "%price% money");
+                                    CURRENCIES.set("%s.name".formatted(route), defaultCurrencyName(plugin));
                                 } else {
                                     List<Map<String, String>> mapList = new ArrayList<>();
                                     Map<String, String> map = new HashMap<>();
                                     map.put("currency-name", "coins");
-                                    map.put("name", "%price% coins");
+                                    map.put("name", "%price% 金币");
                                     mapList.add(map);
                                     CURRENCIES.set("%s.enabled".formatted(route), mapList);
                                 }
@@ -102,6 +102,15 @@ public class HookManager {
                     }
                 })
                 .setup();
+    }
+
+    private static String defaultCurrencyName(String plugin) {
+        return "%price% " + switch (plugin) {
+            case "Experience" -> "经验值";
+            case "Level" -> "经验等级";
+            case "PlayerPoints" -> "点券";
+            default -> "金币";
+        };
     }
 
     public static void updateHooks() {
@@ -141,7 +150,7 @@ public class HookManager {
             if (!integration.setup()) continue;
             AxIntegrationsAPI.registerIntegration(integration);
             placeholderCurrencyIntegrations.add(integration);
-            String val = section.getString("name", "%price% money");
+            String val = section.getString("name", "%price% 金币");
             currencyOptions.put(route, new CurrencyOptions(val));
         }
     }

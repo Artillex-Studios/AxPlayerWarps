@@ -1,7 +1,7 @@
 # 文档： https://docs.artillex-studios.com/axplayerwarps.html
 # 物品配置文档： https://docs.artillex-studios.com/item-builder.html
 
-title: "&0&lJiuJiuWarps > &8Viewing %warp%"
+title: "&0&l啾啾传送点 · &8详情 · %warp%"
 # 界面行数，可选1～6。
 rows: 5
 # 界面自动刷新间隔。
@@ -24,68 +24,68 @@ filler:
 rate:
   slot: 20
   # 以下名称使用小型大写装饰字符。
-  name: "&#33EEBB&lʀᴀᴛᴇ ᴡᴀʀᴘ"
+  name: "&#33EEBB&l传送点评分"
   type: GOLDEN_APPLE
   lore:
     - " "
-    - "&#33EEBBInformation"
-    - "  &#444444❙ &#BBFFDDRating: &#FFDD00%rating_stars% &#FFAA00%rating_decimal%"
+    - "&#33EEBB基本信息"
+    - "  &#444444❙ &#BBFFDD评分： &#FFDD00%rating_stars% &#FFAA00%rating_decimal%"
     - " "
-    - "&#33EEBBYour current rating: &#FFDD00%given_rating_stars% &#FFAA00%given_rating_decimal%"
+    - "&#33EEBB你的评分： &#FFDD00%given_rating_stars% &#FFAA00%given_rating_decimal%"
     - " "
-    - "&#33EEBB&lLeft Click &#DDDDDD» &#BBFFDDRate Warp"
-    - "&#33EEBB&lRight Click &#DDDDDD» &#BBFFDDDelete Your Rating"
+    - "&#33EEBB&l左键 &#DDDDDD» &#BBFFDD传送点评分"
+    - "&#33EEBB&l右键 &#DDDDDD» &#BBFFDD撤回评分"
   actions:
     - "[SOUND] ui.button.click|1|1"
 
 teleport:
   slot: 22
-  name: "&#33EEBB&lᴛᴇʟᴇᴘᴏʀᴛ"
+  name: "&#33EEBB&l传送"
   type: ENDER_PEARL
   lore:
     - " "
-    - "&#33EEBBInformation"
-    - "  &#444444❙ &#BBFFDDLocation: &f%world%, %x%, %y%, %z%"
+    - "&#33EEBB基本信息"
+    - "  &#444444❙ &#BBFFDD位置： &f%world%, %x%, %y%, %z%"
     - " "
-    - "&#33EEBBCost of teleporting: &#BBFFDD%price%"
-    - "&#33EEBBAccess: &#BBFFDD%access%"
+    - "&#33EEBB传送费用： &#BBFFDD%price%"
+    - "&#33EEBB访问权限： &#BBFFDD%access%"
     - " "
-    - "&#33EEBB&lLeft Click &#DDDDDD» &#BBFFDDTeleport"
+    - "&#33EEBB&l左键 &#DDDDDD» &#BBFFDD传送"
   actions:
     - "[SOUND] ui.button.click|1|1"
 
 favorite:
   slot: 24
   not-favorite:
-    name: "&#33EEBB&lᴀᴅᴅ ᴛᴏ ғᴀᴠᴏʀɪᴛᴇs"
+    name: "&#33EEBB&l添加收藏"
     type: BELL
     lore:
       - " "
-      - "&#33EEBBIs it in your favorites? &#BBFFDDNo"
+      - "&#33EEBB收藏状态：&#BBFFDD未收藏"
       - " "
-      - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDAdd to Favorites"
+      - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD添加收藏"
   favorite:
-    name: "&#33EEBB&lʀᴇᴍᴏᴠᴇ ғʀᴏᴍ ғᴀᴠᴏʀɪᴛᴇs"
+    name: "&#33EEBB&l取消收藏"
     type: BELL
     glow: true
     lore:
       - " "
-      - "&#33EEBBIs it in your favorites? &#BBFFDDYes"
+      - "&#33EEBB收藏状态：&#BBFFDD已收藏"
       - " "
-      - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDRemove from Favorites"
+      - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD取消收藏"
   actions:
     - "[SOUND] ui.button.click|1|1"
 
 back:
   slot: 40
-  name: "&#33EEBB&lʙᴀᴄᴋ"
+  name: "&#33EEBB&l返回"
   type: BARRIER
   lore:
     - " "
-    - " &fClick here to go back"
-    - " &fto the previous menu!"
+    - " &f点击返回"
+    - " &f上一级菜单。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDBack to the Main Menu"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD返回上一级"
   actions:
     - "[BACK]"
     - "[SOUND] ui.button.click|1|1"
@@ -93,7 +93,7 @@ back:
 #decoration-example:
 #  slot: 10
 #  type: STONE
-#  name: "&eDecoration!"
+#  name: "&e装饰示例"
 #  actions:
 #    - "[MENU] close"
-#    - "[MESSAGE] &#FF0000Message"
+#    - "[MESSAGE] &#FF0000提示示例"

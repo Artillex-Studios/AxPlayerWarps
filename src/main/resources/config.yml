@@ -1,6 +1,6 @@
 # 文档： https://docs.artillex-studios.com/axplayerwarps.html
 
-prefix: "<gradient:#33EEBB:#3388BB><b>JiuJiuWarps</b></gradient> &7» "
+prefix: "<gradient:#33EEBB:#3388BB><b>啾啾传送点</b></gradient> &7» "
 
 database:
   # 数据库类型，可选h2、mysql、postgresql；本维护版已验证H2。
@@ -102,7 +102,7 @@ warp-description:
   max-lines: 3
   # 描述每行最多字符数。
   max-line-length: 50
-  default: "No description provided."
+  default: "主人还没有填写地点介绍。"
 
 # 默认界面，可选categories（分类）或warps（全部传送点）。
 # 不使用分类时设为warps。
@@ -111,7 +111,7 @@ default-gui: "categories"
 # 成功传送后由控制台执行的指令，不写开头斜杠。
 # 支持传送点占位符及玩家名%player%。
 # 示例：
-# - "say %player% teleported to the %name% player warp!"
+# - "say %player% 已传送至 %name% 玩家传送点！"
 # 添加指令时将空列表[]改为下方列表形式。
 teleport-commands: []
 
@@ -121,21 +121,21 @@ teleport-commands: []
 # 可在此增加或删除分类。
 categories:
   building:
-    name: "Building"
+    name: "建筑"
   shop:
-    name: "Shop"
+    name: "商店"
   farm:
-    name: "Farm"
+    name: "农场"
   pvp:
-    name: "PvP"
+    name: "竞技"
   event:
-    name: "Event"
+    name: "活动"
   fun:
-    name: "Fun"
+    name: "休闲"
   special:
-    name: "Special"
+    name: "特色"
   other:
-    name: "Other"
+    name: "其他"
 
 # 可用排序方式及各自开关。
 # forwards为正向排序，例如评分从高到低。
@@ -147,52 +147,52 @@ sorting:
     forwards:
       enabled: true
       default: true
-      name: "A to Z"
+      name: "名称正序"
     backwards:
       enabled: true
-      name: "Z to A"
+      name: "名称倒序"
   visits:
     forwards:
       enabled: true
-      name: "Most visits"
+      name: "访客最多"
     backwards:
       enabled: true
-      name: "Least visits"
+      name: "访客最少"
   rating:
     forwards:
       enabled: true
-      name: "Highest rating"
+      name: "评分最高"
     backwards:
       enabled: true
-      name: "Lowest rating"
+      name: "评分最低"
   rating_count:
     forwards:
       enabled: true
-      name: "Most rated"
+      name: "评价最多"
     backwards:
       enabled: true
-      name: "Least rated"
+      name: "评价最少"
   favorites:
     forwards:
       enabled: true
-      name: "Most favorited"
+      name: "收藏最多"
     backwards:
       enabled: true
-      name: "Least favorited"
+      name: "收藏最少"
   distance:
     forwards:
       enabled: true
-      name: "Closest"
+      name: "距离最近"
     backwards:
       enabled: true
-      name: "Furthest"
+      name: "距离最远"
   creation_date:
     forwards:
       enabled: true
-      name: "Newest"
+      name: "最新创建"
     backwards:
       enabled: true
-      name: "Oldest"
+      name: "最早创建"
 
 # https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/text/SimpleDateFormat.html
 # 日期格式示例：

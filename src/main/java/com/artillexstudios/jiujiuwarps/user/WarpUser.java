@@ -54,7 +54,7 @@ public class WarpUser {
     public Sort getSorting() {
         int a = sortingIdx;
         var sorting = SortingManager.getEnabledSorting();
-        if (sorting.isEmpty()) return new Sort("A-Z",com.artillexstudios.jiujiuwarps.enums.Sorting.ALPHABETICAL,false);
+        if (sorting.isEmpty()) return new Sort("名称正序",com.artillexstudios.jiujiuwarps.enums.Sorting.ALPHABETICAL,false);
         return sorting.get(Math.floorMod(a,sorting.size()));
     }
 

@@ -1,150 +1,151 @@
 # 文档： https://docs.artillex-studios.com/axplayerwarps.html
 #
-# valid types:
-#  - sign (sign gui)
-#  - anvil (anvil gui)
-#  - chat (input in chat)
+# 输入方式，可选以下三种：
+#  - sign：告示牌输入
+#  - anvil：铁砧输入
+#  - chat：聊天栏输入
 #
-# note: only the selected type's section will be used, you can even delete the unused ones if you want
+# 仅使用当前选定方式对应的配置，未选方式可以保留。
 
-# if the player writes any of these in chat mode, the plugin will cancel the input
-# make sure to change this in the messages as well if you change it here!
+# 聊天输入时，发送以下任一词语可取消操作。
+# 修改取消词时，请同步修改下方聊天提示。
 chat-cancel-words:
   - "cancel"
+  - "取消"
 
 rate:
   type: "anvil"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Write new rating!"
-    - "Valid values: 1-5"
+    - "请输入评分"
+    - "有效范围：1～5星"
   anvil:
-    title: "&0Rate Warp"
+    title: "&0传送点评分"
     item:
       material: PAPER
       glow: true
-      name: "&fRATING HERE"
+      name: "&f在此输入评分"
       lore:
-        - "&#33EEBBValid values: 1-5"
+        - "&#33EEBB有效范围：1～5星"
   chat:
-    - "&#33EEBBWrite your rating in the chat: &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
-    - "&#DDDDDDValid values: 1-5"
+    - "&#33EEBB请输入评分（1～5）：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
+    - "&#DDDDDD有效范围：1～5星"
 
 search:
   type: "chat"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Search for warp"
-    - "in the first line!"
+    - "请输入搜索内容"
+    - "填写在第一行"
   anvil:
-    title: "&0Search Here"
+    title: "&0搜索传送点"
     item:
       material: PAPER
       glow: true
-      name: "&fSEARCH HERE"
+      name: "&f在此输入搜索内容"
       lore:
-        - "&#33EEBB↑ searching for"
+        - "&#33EEBB↑ 搜索内容"
   chat:
-    - "&#33EEBBWhat do you want to search for? &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
+    - "&#33EEBB请输入要搜索的传送点或主人名称：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
 
 rename:
   type: "anvil"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Write new name"
-    - "in the first line!"
+    - "请输入新名称"
+    - "填写在第一行"
   anvil:
-    title: "&0Rename Warp"
+    title: "&0重命名传送点"
     item:
       material: PAPER
       glow: true
-      name: "&fNEW NAME HERE"
+      name: "&f在此输入新名称"
       lore:
-        - "&#33EEBB↑ new name"
+        - "&#33EEBB↑ 新名称"
   chat:
-    - "&#33EEBBWrite the new warp name in the chat: &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
+    - "&#33EEBB请输入传送点的新名称：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
 
 price:
   type: "anvil"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Write new price"
-    - "in the first line!"
+    - "请输入新费用"
+    - "填写在第一行"
   anvil:
-    title: "&0New Price"
+    title: "&0设置传送费用"
     item:
       material: PAPER
       glow: true
-      name: "&fPRICE HERE"
+      name: "&f在此输入费用"
       lore:
-        - "&#33EEBB↑ price"
+        - "&#33EEBB↑ 传送费用"
   chat:
-    - "&#33EEBBWrite the new price in the chat: &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
+    - "&#33EEBB请输入新的传送费用：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
 
 add-line:
   type: "chat"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Write new text"
-    - "in the first line!"
+    - "请输入描述文字"
+    - "填写在第一行"
   anvil:
-    title: "&0Add Line"
+    title: "&0添加一行描述"
     item:
       material: PAPER
       glow: true
-      name: "&fNEW LINE HERE"
+      name: "&f在此输入新描述"
       lore:
-        - "&#33EEBB↑ new line"
+        - "&#33EEBB↑ 新描述"
   chat:
-    - "&#33EEBBWrite the new line in the chat: &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
+    - "&#33EEBB请输入要添加的一行描述：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
 
 add-player:
   type: "anvil"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Write the name"
-    - "in the first line!"
+    - "请输入玩家名"
+    - "填写在第一行"
   anvil:
-    title: "&0Add Player"
+    title: "&0输入玩家名称"
     item:
       material: PAPER
       glow: true
-      name: "&fPLAYER'S NAME HERE"
+      name: "&f在此输入玩家名"
       lore:
-        - "&#33EEBB↑ name of player"
+        - "&#33EEBB↑ 玩家名称"
   chat:
-    - "&#33EEBBWrite the name of the player in the chat: &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
+    - "&#33EEBB请输入要添加的玩家名：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
 
 transfer:
   type: "anvil"
-  # keep the first line empty when using sign
+  # 使用告示牌输入时，第一行须留空。
   sign:
     - ""
     - "-----------"
-    - "Write the name"
-    - "in the first line!"
+    - "请输入玩家名"
+    - "填写在第一行"
   anvil:
-    title: "&0Add Player"
+    title: "&0输入玩家名称"
     item:
       material: PAPER
       glow: true
-      name: "&fPLAYER'S NAME HERE"
+      name: "&f在此输入玩家名"
       lore:
-        - "&#33EEBB↑ name of player"
+        - "&#33EEBB↑ 玩家名称"
   chat:
-    - "&#33EEBBWrite the name of the player in the chat: &#DDDDDD(write &#33EEBBcancel &#DDDDDDto stop)"
+    - "&#33EEBB请输入接收传送点的玩家名：&#DDDDDD输入 &#33EEBB取消 &#DDDDDD可退出。"
 
 # 配置版本，请勿手动修改。
 version: 1

@@ -1,27 +1,27 @@
 # 文档： https://docs.artillex-studios.com/axplayerwarps.html
 
-# you can create your own currencies by using placeholders
-# make sure that none of the placeholders have any formatting on them
-# note: placeholder currencies lack success confirmations that some plugins provide, if possible, always use regular integrations
-# requires PlaceholderAPI
+# 可用占位符配置自定义货币。
+# 余额占位符须返回不带颜色或千分位的纯数值。
+# 占位符货币不能确认扣款结果，优先使用原生经济集成。
+# 自定义占位符货币需要安装 PlaceholderAPI。
 placeholder-currencies:
   Example-Currency:
     register: false
-    name: '%price% money'
-    # if the currency uses whole numbers, then disable this
-    # 100.5 - true
-    # 100 - false
+    name: "%price% 金币"
+    # 货币只使用整数时设为 false，允许小数时设为 true。
+    # 小数示例：100.5，设为 true。
+    # 整数示例：100，设为 false。
     uses-double: true
-    # if the placeholder gets parsed even for offline players, you can enable this
+    # 仅当占位符支持离线玩家时才设为 true。
     works-offline: false
     settings:
       raw-placeholder: "%vault_eco_balance_fixed%"
       give-command: "eco give %player% %price%"
       take-command: "eco take %player% %price%"
 
-# list of supported plugins: https://docs.artillex-studios.com/integrations.html#currency
-# for multi currency plugins:
-# - you can enable as many currencies as you want, just add the sections the same way as in the example
+# 支持的插件列表： https://docs.artillex-studios.com/integrations.html#currency
+# 多货币插件配置：
+# - 可按相同结构添加多种货币，currency-name 必须填写实际货币ID。
 currencies:
 
 # 配置版本，请勿手动修改。

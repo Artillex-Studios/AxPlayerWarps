@@ -1,7 +1,7 @@
 # 文档： https://docs.artillex-studios.com/axplayerwarps.html
 # 物品配置文档： https://docs.artillex-studios.com/item-builder.html
 
-title: "&0&lJiuJiuWarps > &8Categories"
+title: "&0&l啾啾传送点 · &8传送分类"
 # 界面行数，可选1～6。
 rows: 6
 # 界面自动刷新间隔。
@@ -25,162 +25,162 @@ filler:
 favorites:
   slot: 0
   # 以下名称使用小型大写装饰字符。
-  name: "&#33EEBB&lᴍʏ ғᴀᴠᴏʀɪᴛᴇ ᴡᴀʀᴘs"
+  name: "&#33EEBB&l我的收藏"
   type: GOLDEN_APPLE
   lore:
     - " "
-    - " &fClick here to view the &#BBFFDD%favorite_warps% &fwarps"
-    - " &fthat you have added to your favorites!"
+    - " &f点击查看你收藏的 &#BBFFDD%favorite_warps% &f个传送点，"
+    - " &f快速找到喜欢的地点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Favorites"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD打开收藏"
   actions:
     - "[MENU] favorites"
     - "[SOUND] ui.button.click|1|1"
 
 category-all:
   slot: 4
-  name: "&#33EEBB&lᴀʟʟ ᴡᴀʀᴘs"
+  name: "&#33EEBB&l全部传送点"
   type: ENDER_PEARL
   lore:
     - " "
-    - " &fClick here to view all the &#BBFFDD%total_warps%"
-    - " &fplayer warps that are available on the server!"
+    - " &f点击查看服务器全部 &#BBFFDD%total_warps%"
+    - " &f个可用传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Warps"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看全部传送点"
   actions:
     - "[CATEGORY] all"
     - "[SOUND] ui.button.click|1|1"
 
 recents:
   slot: 8
-  name: "&#33EEBB&lʀᴇᴄᴇɴᴛ ᴡᴀʀᴘs"
+  name: "&#33EEBB&l最近访问"
   type: CLOCK
   lore:
     - " "
-    - " &fClick here to view the warps"
-    - " &fwhere you have teleported previously!"
+    - " &f点击查看你最近"
+    - " &f传送过的地点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Recents"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD打开最近访问"
   actions:
     - "[MENU] recents"
     - "[SOUND] ui.button.click|1|1"
 
 category-building:
   slot: 21
-  name: "&#33EEBB&lʙᴜɪʟᴅɪɴɢ"
+  name: "&#33EEBB&l建筑"
   type: OAK_PLANKS
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] building"
     - "[SOUND] ui.button.click|1|1"
 
 category-shop:
   slot: 22
-  name: "&#33EEBB&lsʜᴏᴘ"
+  name: "&#33EEBB&l商店"
   type: EMERALD
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] shop"
     - "[SOUND] ui.button.click|1|1"
 
 category-farm:
   slot: 23
-  name: "&#33EEBB&lғᴀʀᴍ"
+  name: "&#33EEBB&l农场"
   type: WHEAT
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] farm"
     - "[SOUND] ui.button.click|1|1"
 
 category-pvp:
   slot: 29
-  name: "&#33EEBB&lᴘᴠᴘ"
+  name: "&#33EEBB&l竞技"
   type: TARGET
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] pvp"
     - "[SOUND] ui.button.click|1|1"
 
 category-event:
   slot: 30
-  name: "&#33EEBB&lᴇᴠᴇɴᴛ"
+  name: "&#33EEBB&l活动"
   type: DIAMOND
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] event"
     - "[SOUND] ui.button.click|1|1"
 
 category-fun:
   slot: 31
-  name: "&#33EEBB&lғᴜɴ"
+  name: "&#33EEBB&l休闲"
   type: FIREWORK_ROCKET
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] fun"
     - "[SOUND] ui.button.click|1|1"
 
 category-special:
   slot: 32
-  name: "&#33EEBB&lsᴘᴇᴄɪᴀʟ"
+  name: "&#33EEBB&l特色"
   type: NETHER_STAR
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] special"
     - "[SOUND] ui.button.click|1|1"
 
 category-other:
   slot: 33
-  name: "&#33EEBB&lᴏᴛʜᴇʀ"
+  name: "&#33EEBB&l其他"
   type: MAP
   lore:
-    - "&#AAAAAACATEGORY"
+    - "&#AAAAAA传送分类"
     - " "
-    - " &fClick here to view all the"
-    - " &fplayer warps in this category!"
+    - " &f点击查看此分类下的"
+    - " &f全部传送点。"
     - " "
-    - "&#33EEBB&lClick &#DDDDDD» &#BBFFDDOpen Category"
+    - "&#33EEBB&l点击 &#DDDDDD» &#BBFFDD查看此分类"
   actions:
     - "[CATEGORY] other"
     - "[SOUND] ui.button.click|1|1"
@@ -188,7 +188,7 @@ category-other:
 #decoration-example:
 #  slot: 10
 #  type: STONE
-#  name: "&eDecoration!"
+#  name: "&e装饰示例"
 #  actions:
 #    - "[MENU] close"
-#    - "[MESSAGE] &#FF0000Message"
+#    - "[MESSAGE] &#FF0000提示示例"
