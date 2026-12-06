@@ -81,7 +81,7 @@ public class WarpsGui extends PaginatedGuiFrame {
         addReplacement(new Replacements("%category_selected%", () -> Optional.ofNullable(category).map(Category::formatted).orElse(LANG.getString("placeholders.no-category"))));
         addReplacement(new Replacements("%search%", () -> Optional.ofNullable(search).orElse(LANG.getString("placeholders.no-search"))));
 
-        setGui(gui, () -> parseText(GUI.getString("title", "")));
+        setGui(gui, () -> parseComponent(GUI.getString("title", "")));
         user.addGui(this);
     }
 

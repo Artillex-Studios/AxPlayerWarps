@@ -51,7 +51,7 @@ public class RateWarpGui extends GuiFrame<Gui> {
         addReplacement(new Replacements("%warp%", warp.getName()));
         addPlaceholderParameter(warp);
 
-        setGui(gui, () -> parseText(GUI.getString("title", "")));
+        setGui(gui, () -> parseComponent(GUI.getString("title", "")));
         user.addGui(this);
     }
 
@@ -76,7 +76,9 @@ public class RateWarpGui extends GuiFrame<Gui> {
                         AxPlayerWarps.getDatabase().addToFavorites(player, warp);
                         MESSAGEUTILS.sendLang(player, "favorite.add", Map.of("%warp%", warp.getName()));
                     }
-                    Scheduler.get().run(() -> open());
+                    Scheduler.get().run(player, (task) -> {
+                        open();
+                    }, () -> {});
                 });
             }, slotOverrides);
         }
@@ -92,7 +94,9 @@ public class RateWarpGui extends GuiFrame<Gui> {
                 AxPlayerWarps.getThreadedQueue().submit(() -> {
                     AxPlayerWarps.getDatabase().removeRating(player, warp);
                     MESSAGEUTILS.sendLang(player, "rate.remove");
-                    Scheduler.get().run(() -> open());
+                    Scheduler.get().run(player, (task) -> {
+                        open();
+                    }, () -> {});
                 });
             }
             if (event.isLeftClick()) {
@@ -106,7 +110,9 @@ public class RateWarpGui extends GuiFrame<Gui> {
                             MESSAGEUTILS.sendLang(player, "rate.add", Map.of("%rating%", "" + i));
                         });
                     }
-                    Scheduler.get().run(() -> open());
+                    Scheduler.get().run(player, (task) -> {
+                        open();
+                    }, () -> {});
                 });
             }
         });

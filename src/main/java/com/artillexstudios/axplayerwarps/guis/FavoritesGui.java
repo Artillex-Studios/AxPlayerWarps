@@ -58,7 +58,7 @@ public class FavoritesGui extends PaginatedGuiFrame {
         addReplacement(new Replacements("%max_page%", () -> String.valueOf(gui.getPagesNum())));
         addReplacement(new Replacements("%pages%", () -> String.valueOf(gui.getPagesNum())));
 
-        setGui(gui, () -> parseText(GUI.getString("title", "")));
+        setGui(gui, () -> parseComponent(GUI.getString("title", "")));
         user.addGui(this);
     }
 

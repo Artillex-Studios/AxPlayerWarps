@@ -69,7 +69,7 @@ public class BlacklistGui extends PaginatedGuiFrame {
         addReplacement(new Replacements("%warp%", warp.getName()));
         addPlaceholderParameter(warp);
 
-        setGui(gui, () -> parseText(GUI.getString("title", "")));
+        setGui(gui, () -> parseComponent(GUI.getString("title", "")));
         user.addGui(this);
     }
 
@@ -102,7 +102,9 @@ public class BlacklistGui extends PaginatedGuiFrame {
                         AxPlayerWarps.getDatabase().addToList(warp, accessList, Bukkit.getOfflinePlayer(uuid));
                         MESSAGEUTILS.sendLang(player, accessList.name().toLowerCase() + ".add", Map.of("%player%", result));
                     }
-                    Scheduler.get().run(() -> open());
+                    Scheduler.get().run(player, (task) -> {
+                        open();
+                    }, () -> {});
                 });
             });
         });

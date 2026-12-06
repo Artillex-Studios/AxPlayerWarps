@@ -36,7 +36,7 @@ public class CategoryGui extends GuiFrame<Gui> {
                 .rows(GUI.getInt("rows", 5))
                 .create();
 
-        setGui(gui, () -> parseText(GUI.getString("title", "")));
+        setGui(gui, () -> parseComponent(GUI.getString("title", "")));
         user.addGui(this);
     }
 
