@@ -159,7 +159,7 @@ public class EditWarpGui extends GuiFrame<Gui> {
                 }
 
                 Player transferTo = Bukkit.getPlayer(result);
-                if (transferTo == null) {
+                if (transferTo == null || result.isBlank()) {
                     MESSAGEUTILS.sendLang(player, "errors.player-not-online", Map.of(
                             "%player%", result,
                             "%warp%", warp.getName()
