@@ -2,11 +2,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.artillexstudios</groupId>
-    <artifactId>JiuJiuWarps</artifactId>
+    <artifactId>JiuJiuWarp</artifactId>
     <version>1.19.1-jiujiu.2</version>
     <packaging>jar</packaging>
 
-    <name>JiuJiuWarps</name>
+    <name>JiuJiuWarp</name>
 
     <properties>
         <java.version>21</java.version>
@@ -15,7 +15,7 @@
 
     <build>
         <defaultGoal>clean package</defaultGoal>
-        <finalName>JiuJiuWarps</finalName>
+        <finalName>JiuJiuWarp</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -78,6 +78,11 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
             </plugin>
         </plugins>
         <resources>

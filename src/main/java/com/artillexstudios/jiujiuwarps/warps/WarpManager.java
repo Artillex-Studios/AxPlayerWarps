@@ -1,6 +1,6 @@
 package com.artillexstudios.jiujiuwarps.warps;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -13,14 +13,12 @@ public class WarpManager {
     private static final List<Warp> warps = new java.util.concurrent.CopyOnWriteArrayList<>();
 
     public static void load() {
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            JiuJiuWarps.getDatabase().loadWarps();
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
+            JiuJiuWarp.getDatabase().loadWarps();
         });
     }
 
-    public static List<Warp> getWarps() {
-        return warps;
-    }
+    public static List<Warp> getWarps() { return Collections.unmodifiableList(warps); }
 
     public static List<Warp> getWarps(OfflinePlayer offlinePlayer) {
         return getWarps(offlinePlayer.getUniqueId());
@@ -43,8 +41,11 @@ public class WarpManager {
         ids.remove(id); return null;
     }
     public static void add(Warp warp) { ids.put(warp.getId(),warp); warps.add(warp); }
-    public static void remove(Warp warp) { ids.remove(warp.getId(),warp); warps.remove(warp); }
-    public static void clear() { warps.clear(); ids.clear(); }
+    public static void remove(Warp warp) {
+        ids.remove(warp.getId(),warp);
+        if (warps.remove(warp)) warp.dispose();
+    }
+    public static void clear() { warps.forEach(Warp::dispose); warps.clear(); ids.clear(); }
 
     @Nullable
     public static Warp getWarp(String name) {

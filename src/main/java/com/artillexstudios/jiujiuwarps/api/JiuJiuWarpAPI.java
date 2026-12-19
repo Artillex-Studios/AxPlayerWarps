@@ -1,4 +1,4 @@
 package com.artillexstudios.jiujiuwarps.api;
 
-public class JiuJiuWarpsAPI {
+public class JiuJiuWarpAPI {
 }

@@ -1,7 +1,7 @@
 package com.artillexstudios.jiujiuwarps.user;
 
 import com.artillexstudios.axguiframework.GuiFrame;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.category.Category;
 import com.artillexstudios.jiujiuwarps.category.CategoryManager;
 import com.artillexstudios.jiujiuwarps.sorting.Sort;
@@ -32,9 +32,9 @@ public class WarpUser {
     public WarpUser(Player player) {
         this.player = player;
 
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            JiuJiuWarps.getDatabase().loadOrUpdate(player);
-            var loaded = JiuJiuWarps.getDatabase().getFavoriteWarps(player);
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
+            JiuJiuWarp.getDatabase().loadOrUpdate(player);
+            var loaded = JiuJiuWarp.getDatabase().getFavoriteWarps(player);
             if (active) { favorites.addAll(loaded); if (!active) favorites.clear(); }
         });
     }

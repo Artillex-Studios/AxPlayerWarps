@@ -8,8 +8,8 @@ import org.bukkit.command.CommandSender;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
 
 public enum Info {
     INSTANCE;

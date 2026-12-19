@@ -1,44 +1,40 @@
 package com.artillexstudios.jiujiuwarps.world;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
-import com.artillexstudios.jiujiuwarps.warps.Warp;
-import com.artillexstudios.jiujiuwarps.warps.WarpManager;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
+import com.artillexstudios.jiujiuwarps.utils.Tasks;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class WorldManager {
-    private static final ConcurrentHashMap<World, Integer> worlds = new ConcurrentHashMap<>();
+    /* World objects are region-owned and must not be retained by a global cache. */
+    private static final ConcurrentHashMap<String, Integer> worlds = new ConcurrentHashMap<>();
 
     public static void reload() {
         worlds.clear();
 
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            for (World world : Bukkit.getWorlds()) {
-                worlds.put(world, JiuJiuWarps.getDatabase().getWorldId(world));
-            }
+        Tasks.global(() -> {
+            List<String> names = Bukkit.getWorlds().stream().map(World::getName).toList();
+            JiuJiuWarp.getThreadedQueue().submit(() -> {
+                for (String name : names) worlds.put(name, JiuJiuWarp.getDatabase().getWorldId(name));
+            });
         });
     }
 
-    public static ConcurrentHashMap<World, Integer> getWorlds() {
+    public static ConcurrentHashMap<String, Integer> getWorlds() {
         return worlds;
     }
 
     public static void onWorldLoad(World world) {
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            WorldManager.getWorlds().put(world, JiuJiuWarps.getDatabase().getWorldId(world));
+        String name = world.getName();
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
+            WorldManager.getWorlds().put(name, JiuJiuWarp.getDatabase().getWorldId(name));
         });
-
-        for (Warp warp : WarpManager.getWarps()) {
-            if (!world.getName().equals(warp.getWorldName())) continue;
-            var updated=warp.getLocation();
-            updated.setWorld(world);
-            warp.setLocation(updated);
-        }
     }
 
     public static void onWorldUnload(World world) {
-        WorldManager.getWorlds().remove(world);
+        WorldManager.getWorlds().remove(world.getName());
     }
 }

@@ -4,7 +4,7 @@ import com.artillexstudios.jiujiuwarps.guis.EditWarpGui;
 import com.artillexstudios.jiujiuwarps.warps.Warp;
 import org.bukkit.entity.Player;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public enum Edit {
     INSTANCE;

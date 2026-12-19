@@ -1,11 +1,11 @@
 package com.artillexstudios.jiujiuwarps.commands.subcommands;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.converters.PlayerWarpsConverter;
 import com.artillexstudios.jiujiuwarps.enums.Converters;
 import org.bukkit.command.CommandSender;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public enum Converter {
     INSTANCE;
@@ -15,6 +15,6 @@ public enum Converter {
             case PLAYER_WARPS -> new PlayerWarpsConverter();
         };
         MESSAGEUTILS.sendLang(sender, "converting");
-        JiuJiuWarps.getThreadedQueue().submit(cv::run);
+        JiuJiuWarp.getThreadedQueue().submit(cv::run);
     }
 }

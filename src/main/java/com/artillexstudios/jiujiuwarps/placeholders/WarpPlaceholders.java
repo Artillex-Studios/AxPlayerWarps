@@ -7,7 +7,7 @@ import com.artillexstudios.axapi.placeholders.PlaceholderHandler;
 import com.artillexstudios.axapi.placeholders.exception.PlaceholderException;
 import com.artillexstudios.axapi.utils.functions.ThrowingFunction;
 import com.artillexstudios.axintegrations.types.CurrencyIntegration;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.database.impl.Base;
 import com.artillexstudios.jiujiuwarps.enums.AccessList;
 import com.artillexstudios.jiujiuwarps.hooks.HookManager;
@@ -19,15 +19,13 @@ import com.artillexstudios.jiujiuwarps.utils.StarUtils;
 import com.artillexstudios.jiujiuwarps.utils.TimeUtils;
 import com.artillexstudios.jiujiuwarps.warps.Warp;
 import com.artillexstudios.jiujiuwarps.warps.WarpManager;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.text.DecimalFormat;
-import java.util.Optional;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
 
 public class WarpPlaceholders {
     private static final PlaceholderArgument<Warp> warpArg = new PlaceholderArgument<>("warp", WarpResolver.class);
@@ -129,39 +127,37 @@ public class WarpPlaceholders {
         registerWarp("world", handler -> {
             Warp warp = getWarp(handler);
             if (warp == null) return empty;
-            World world = warp.getLocation().getWorld();
-            if (world == null) return empty;
-            return Optional.of(world.getName()).orElse("---");
+            return warp.getWorldName();
         });
 
         registerWarp("x", handler -> {
             Warp warp = getWarp(handler);
             if (warp == null) return empty;
-            return format(warp.getLocation().getX());
+            return format(warp.getX());
         });
 
         registerWarp("y", handler -> {
             Warp warp = getWarp(handler);
             if (warp == null) return empty;
-            return format(warp.getLocation().getY());
+            return format(warp.getY());
         });
 
         registerWarp("z", handler -> {
             Warp warp = getWarp(handler);
             if (warp == null) return empty;
-            return format(warp.getLocation().getZ());
+            return format(warp.getZ());
         });
 
         registerWarp("yaw", handler -> {
             Warp warp = getWarp(handler);
             if (warp == null) return empty;
-            return format(warp.getLocation().getYaw());
+            return format(warp.getYaw());
         });
 
         registerWarp("pitch", handler -> {
             Warp warp = getWarp(handler);
             if (warp == null) return empty;
-            return format(warp.getLocation().getPitch());
+            return format(warp.getPitch());
         });
 
         registerWarp("category", handler -> {

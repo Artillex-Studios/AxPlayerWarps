@@ -18,7 +18,7 @@ import com.artillexstudios.axguiframework.item.AxGuiItem;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
 import com.artillexstudios.axguiframework.replacements.Replacements;
 import com.artillexstudios.axintegrations.types.CurrencyIntegration;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.category.Category;
 import com.artillexstudios.jiujiuwarps.category.CategoryManager;
 import com.artillexstudios.jiujiuwarps.enums.Access;
@@ -40,12 +40,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class EditWarpGui extends GuardedGuiFrame<Gui> {
-    private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/edit-warp.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/edit-warp.yml"),
+    private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/edit-warp.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/edit-warp.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,
@@ -77,8 +77,8 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
         gui.setPlayerInventoryAction(event -> Admission.run(player, () -> {
             if (event.getCurrentItem() == null) return;
             warp.setIcon(event.getCurrentItem().getType());
-            JiuJiuWarps.getThreadedQueue().submit(() -> {
-                JiuJiuWarps.getDatabase().updateWarp(warp);
+            JiuJiuWarp.getThreadedQueue().submit(() -> {
+                JiuJiuWarp.getDatabase().updateWarp(warp);
                 MESSAGEUTILS.sendLang(player, "editor.update-icon");
             });
             open();
@@ -96,8 +96,8 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
             GuiActions.run(player, this, event, section.getStringList("name-icon.actions"));
             if (event.isShiftClick() && event.isRightClick()) {
                 warp.setIcon(null);
-                JiuJiuWarps.getThreadedQueue().submit(() -> {
-                    JiuJiuWarps.getDatabase().updateWarp(warp);
+                JiuJiuWarp.getThreadedQueue().submit(() -> {
+                    JiuJiuWarp.getDatabase().updateWarp(warp);
                     MESSAGEUTILS.sendLang(player, "editor.remove-icon");
                 });
                 open();
@@ -125,11 +125,11 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                     }
                 }
 
-                JiuJiuWarps.getThreadedQueue().submit(() -> {
+                JiuJiuWarp.getThreadedQueue().submit(() -> {
                     if (!warp.setName(result.replace(" ", "_"))) {
                         MESSAGEUTILS.sendLang(player, "errors.name-exists");
                     } else {
-                            JiuJiuWarps.getDatabase().updateWarp(warp);
+                            JiuJiuWarp.getDatabase().updateWarp(warp);
                             MESSAGEUTILS.sendLang(player, "editor.update-name");
                     }
                     Tasks.player(player, this::open);
@@ -144,8 +144,8 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
         createItem("location", event -> {
             GuiActions.run(player, this, event, section.getStringList("location.actions"));
             warp.setLocation(player.getLocation());
-            JiuJiuWarps.getThreadedQueue().submit(() -> {
-                JiuJiuWarps.getDatabase().updateWarp(warp);
+            JiuJiuWarp.getThreadedQueue().submit(() -> {
+                JiuJiuWarp.getDatabase().updateWarp(warp);
                 MESSAGEUTILS.sendLang(player, "editor.update-location");
             });
             open();
@@ -177,12 +177,12 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                         if (!warp.getOwner().equals(previousOwner) || !transferTo.isOnline() || count>=limit) {
                             MESSAGEUTILS.sendLang(player,"errors.transfer-failed",Map.of("%player%",result,"%warp%",warp.getName())); return;
                         }
-                        JiuJiuWarps.getThreadedQueue().submit(() -> {
+                        JiuJiuWarp.getThreadedQueue().submit(() -> {
                             warp.setOwner(transferTo.getUniqueId());
                             warp.setOwnerName(result);
-                            JiuJiuWarps.getDatabase().updateWarp(warp);
-                            JiuJiuWarps.getDatabase().removeFromList(warp,AccessList.WHITELIST,transferTo);
-                            JiuJiuWarps.getDatabase().removeFromList(warp,AccessList.BLACKLIST,transferTo);
+                            JiuJiuWarp.getDatabase().updateWarp(warp);
+                            JiuJiuWarp.getDatabase().removeFromList(warp,AccessList.WHITELIST,transferTo);
+                            JiuJiuWarp.getDatabase().removeFromList(warp,AccessList.BLACKLIST,transferTo);
                             Tasks.player(transferTo, () -> MESSAGEUTILS.sendLang(transferTo,"editor.new-owner",Map.of("%player%",player.getName(),"%warp%",warp.getName())));
                             Tasks.player(player, () -> MESSAGEUTILS.sendLang(player,"editor.transferred",Map.of("%player%",result,"%warp%",warp.getName())));
                         });
@@ -208,7 +208,7 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                 }
             }
             warp.setAccess(accesses.get(idx));
-            JiuJiuWarps.getThreadedQueue().submit(() -> JiuJiuWarps.getDatabase().updateWarp(warp));
+            JiuJiuWarp.getThreadedQueue().submit(() -> JiuJiuWarp.getDatabase().updateWarp(warp));
             open();
         });
 
@@ -230,7 +230,7 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                 }
             }
             warp.setCategory(idx == -1 ? null : categories.get(idx));
-            JiuJiuWarps.getThreadedQueue().submit(() -> JiuJiuWarps.getDatabase().updateWarp(warp));
+            JiuJiuWarp.getThreadedQueue().submit(() -> JiuJiuWarp.getDatabase().updateWarp(warp));
             open();
         });
 
@@ -253,7 +253,7 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                                 return;
                             }
                             warp.setTeleportPrice(price);
-                            JiuJiuWarps.getThreadedQueue().submit(() -> JiuJiuWarps.getDatabase().updateWarp(warp));
+                            JiuJiuWarp.getThreadedQueue().submit(() -> JiuJiuWarp.getDatabase().updateWarp(warp));
                         }
                         open();
                     });
@@ -272,7 +272,7 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                 }
             }
             warp.setCurrency(idx == -1 ? null : currencies.get(idx));
-            JiuJiuWarps.getThreadedQueue().submit(() -> JiuJiuWarps.getDatabase().updateWarp(warp));
+            JiuJiuWarp.getThreadedQueue().submit(() -> JiuJiuWarp.getDatabase().updateWarp(warp));
             open();
         });
 
@@ -325,8 +325,8 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                     }
                     desc.add(result);
                     warp.setDescription(desc);
-                    JiuJiuWarps.getThreadedQueue().submit(() -> {
-                        JiuJiuWarps.getDatabase().updateWarp(warp);
+                    JiuJiuWarp.getThreadedQueue().submit(() -> {
+                        JiuJiuWarp.getDatabase().updateWarp(warp);
                         Tasks.player(player, this::open);
                     });
                 });
@@ -336,13 +336,13 @@ public class EditWarpGui extends GuardedGuiFrame<Gui> {
                 if (event.isShiftClick()) {
                     desc.clear();
                     warp.setDescription(desc);
-                    JiuJiuWarps.getThreadedQueue().submit(() -> JiuJiuWarps.getDatabase().updateWarp(warp));
+                    JiuJiuWarp.getThreadedQueue().submit(() -> JiuJiuWarp.getDatabase().updateWarp(warp));
                     open();
                     return;
                 }
                 desc.removeLast();
                 warp.setDescription(desc);
-                JiuJiuWarps.getThreadedQueue().submit(() -> JiuJiuWarps.getDatabase().updateWarp(warp));
+                JiuJiuWarp.getThreadedQueue().submit(() -> JiuJiuWarp.getDatabase().updateWarp(warp));
                 open();
             }
         }, new Replacements(), List.of());

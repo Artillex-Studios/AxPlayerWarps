@@ -6,8 +6,8 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
 
 public class TimeUtils {
 

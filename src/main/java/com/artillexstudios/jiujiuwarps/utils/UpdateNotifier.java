@@ -3,7 +3,7 @@ package com.artillexstudios.jiujiuwarps.utils;
 import com.artillexstudios.axapi.config.Config;
 import com.artillexstudios.axapi.scheduler.Scheduler;
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -43,9 +43,9 @@ public class UpdateNotifier implements Listener {
     }
 
     public UpdateNotifier() {
-        this.current = JiuJiuWarps.getInstance().getDescription().getVersion();
+        this.current = JiuJiuWarp.getInstance().getDescription().getVersion();
 
-        JiuJiuWarps.getInstance().getServer().getPluginManager().registerEvents(this, JiuJiuWarps.getInstance());
+        JiuJiuWarp.getInstance().getServer().getPluginManager().registerEvents(this, JiuJiuWarp.getInstance());
 
         long time = 30L * 60L * 20L;
         Scheduler.get().runAsyncTimer(t -> {
@@ -64,7 +64,7 @@ public class UpdateNotifier implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         if (latest == null || newest) return;
         if (!onJoin) return;
-        if (!event.getPlayer().hasPermission(JiuJiuWarps.getInstance().getName().toLowerCase() + ".update-notify")) return;
+        if (!event.getPlayer().hasPermission(JiuJiuWarp.getInstance().getName().toLowerCase() + ".update-notify")) return;
         Scheduler.get().runLaterAsync(t -> {
             event.getPlayer().sendMessage(getMessage());
         }, 50L);
@@ -81,7 +81,7 @@ public class UpdateNotifier implements Listener {
     private String readVersion() {
         try (HttpClient client = HttpClient.newHttpClient()) {
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(new URI("https://www.artillex-studios.com/api/v1/resource/%s/latest-version".formatted(JiuJiuWarps.getInstance().getName())))
+                    .uri(new URI("https://www.artillex-studios.com/api/v1/resource/%s/latest-version".formatted(JiuJiuWarp.getInstance().getName())))
                     .timeout(Duration.of(10, SECONDS))
                     .GET()
                     .build();

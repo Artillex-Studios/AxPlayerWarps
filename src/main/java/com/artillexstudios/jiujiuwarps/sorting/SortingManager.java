@@ -8,7 +8,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
 
 public class SortingManager {
     private static volatile List<Sort> enabledSorting = List.of();

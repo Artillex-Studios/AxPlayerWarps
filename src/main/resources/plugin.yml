@@ -1,6 +1,6 @@
-name: JiuJiuWarps
+name: JiuJiuWarp
 version: '${project.version}'
-main: com.artillexstudios.jiujiuwarps.JiuJiuWarps
+main: com.artillexstudios.jiujiuwarps.JiuJiuWarp
 api-version: '1.20'
 folia-supported: true
 
@@ -68,3 +68,4 @@ softdepend:
   - TokenManager
   - UltraEconomy
   - Vault
+

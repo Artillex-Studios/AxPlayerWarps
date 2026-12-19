@@ -2,25 +2,25 @@
 
 help:
   - " "
-  - "<gradient:#33EEBB:#3388BB><b>JiuJiuWarps</b></gradient> <#33CCBB>使用帮助"
-  - " <#33CCBB>➤ <white>/jiujiuwarps [open] [player] <#DDDDDD>| <#BBFFDD>打开传送点菜单"
-  - " <#33CCBB>➤ <white>/jiujiuwarps create <name> <#DDDDDD>| <#BBFFDD>创建传送点"
-  - " <#33CCBB>➤ <white>/jiujiuwarps delete <warp> <#DDDDDD>| <#BBFFDD>删除传送点"
-  - " <#33CCBB>➤ <white>/jiujiuwarps edit <warp> <#DDDDDD>| <#BBFFDD>编辑传送点"
-  - " <#33CCBB>➤ <white>/jiujiuwarps warp <warp> <#DDDDDD>| <#BBFFDD>传送到指定地点"
-  - " <#33CCBB>➤ <white>/jiujiuwarps info <warp> <#DDDDDD>| <#BBFFDD>查看传送点详情"
-  - " <#33CCBB>➤ <white>/jiujiuwarps set <warp> <#DDDDDD>| <#BBFFDD>创建传送点（create 的别名）"
-  - " <#33CCBB>➤ <white>/jiujiuwarps settings <warp> <#DDDDDD>| <#BBFFDD>打开传送点设置"
-  - " <#33CCBB>➤ <#44CCBB>/jiujiuwarpsadmin <#DDDDDD>| <#BBFFDD>查看管理指令"
+  - "<gradient:#33EEBB:#3388BB><b>JiuJiuWarp</b></gradient> <#33CCBB>使用帮助"
+  - " <#33CCBB>➤ <white>/jjwarp [open] [player] <#DDDDDD>| <#BBFFDD>打开传送点菜单"
+  - " <#33CCBB>➤ <white>/jjwarp create <name> <#DDDDDD>| <#BBFFDD>创建传送点"
+  - " <#33CCBB>➤ <white>/jjwarp delete <warp> <#DDDDDD>| <#BBFFDD>删除传送点"
+  - " <#33CCBB>➤ <white>/jjwarp edit <warp> <#DDDDDD>| <#BBFFDD>编辑传送点"
+  - " <#33CCBB>➤ <white>/jjwarp warp <warp> <#DDDDDD>| <#BBFFDD>传送到指定地点"
+  - " <#33CCBB>➤ <white>/jjwarp info <warp> <#DDDDDD>| <#BBFFDD>查看传送点详情"
+  - " <#33CCBB>➤ <white>/jjwarp set <warp> <#DDDDDD>| <#BBFFDD>创建传送点（create 的别名）"
+  - " <#33CCBB>➤ <white>/jjwarp settings <warp> <#DDDDDD>| <#BBFFDD>打开传送点设置"
+  - " <#33CCBB>➤ <#44CCBB>/jjwarpadmin <#DDDDDD>| <#BBFFDD>查看管理指令"
   - " "
 
 admin-help:
   - " "
-  - "<gradient:#33EEBB:#3388BB><b>JiuJiuWarps</b></gradient> <#33CCBB>管理帮助"
-  - " <#33CCBB>➤ <white>/jiujiuwarpsadmin reload <#DDDDDD>| <#BBFFDD>重载配置"
-  - " <#33CCBB>➤ <white>/jiujiuwarpsadmin delete <warp> <#DDDDDD>| <#BBFFDD>删除传送点"
-  - " <#33CCBB>➤ <white>/jiujiuwarpsadmin setowner <warp> <player> <#DDDDDD>| <#BBFFDD>设置传送点主人"
-  - " <#33CCBB>➤ <white>/jiujiuwarpsadmin converter <#DDDDDD>| <#BBFFDD>从其他受支持插件转换数据"
+  - "<gradient:#33EEBB:#3388BB><b>JiuJiuWarp</b></gradient> <#33CCBB>管理帮助"
+  - " <#33CCBB>➤ <white>/jjwarpadmin reload <#DDDDDD>| <#BBFFDD>重载配置"
+  - " <#33CCBB>➤ <white>/jjwarpadmin delete <warp> <#DDDDDD>| <#BBFFDD>删除传送点"
+  - " <#33CCBB>➤ <white>/jjwarpadmin setowner <warp> <player> <#DDDDDD>| <#BBFFDD>设置传送点主人"
+  - " <#33CCBB>➤ <white>/jjwarpadmin converter <#DDDDDD>| <#BBFFDD>从其他受支持插件转换数据"
   - " "
 
 access:
@@ -159,7 +159,7 @@ reload:
 commands:
   console-only: "&#FF0000此指令只能在服务器控制台使用。"
   invalid-value: "&#FF0000参数无效：&#BB0000%value%"
-  invalid-command: "&#FF0000指令或子指令不存在，请输入 /jjwarps help 查看帮助。"
+  invalid-command: "&#FF0000指令或子指令不存在，请输入 /jjwarp help 查看帮助。"
   missing-argument: "&#FF0000缺少参数，请填写 &#BB0000%value%&#FF0000。"
   no-permission: "&#FF0000你没有使用此指令的权限。"
   out-of-range: "&#FF0000数值 &#BB0000%number% &#FF0000必须在 &#BB0000%min% &#FF0000至 &#BB0000%max% &#FF0000之间。"
@@ -167,7 +167,7 @@ commands:
   invalid-player: "&#FF0000找不到玩家 &#BB0000%player%&#FF0000。"
   invalid-selector: "&#FF0000此指令不支持使用该选择器。"
 
-update-notifier: "&#88CCFFJiuJiuWarps 有新版本可用！&#DDDDDD（当前：&#FF0000%current% &#DDDDDD| 最新：&#00FF00%latest%&#DDDDDD）"
+update-notifier: "&#88CCFFJiuJiuWarp 有新版本可用！&#DDDDDD（当前：&#FF0000%current% &#DDDDDD| 最新：&#00FF00%latest%&#DDDDDD）"
 
 # 配置版本，请勿手动修改。
 version: 7

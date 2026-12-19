@@ -22,13 +22,13 @@ database:
 # 至少保留一个主指令别名。
 # 修改后需重启。
 main-command-aliases:
-  - "jiujiuwarps"
-  - "jjwarps"
+  - "jjwarp"
+  - "jiujiuwarp"
 
 # 管理命令别名，修改后需重启。
 admin-command-aliases:
-  - "jiujiuwarpsadmin"
-  - "jjwarpsadmin"
+  - "jjwarpadmin"
+  - "jiujiuwarpadmin"
 
 # 是否使用更严格的Brigadier指令解析与参数提示。
 # 使用直接传送或包含特殊字符的名称时建议关闭；必要时给名称加英文双引号。
@@ -46,12 +46,12 @@ gui-loading-threads: 2
 
 warp-creation-cost:
   # 创建传送点是否收费。
-  enabled: false
+  enabled: true
   # 是否要求玩家重复执行指令确认费用。
   # 确认有效期为10秒。
   confirm: true
   # 创建费用，建议使用非负有限数值。
-  price: 1000
+  price: 500
   # 货币类型须与currencies.yml中的集成一致。
   currency: Vault
 
@@ -94,7 +94,7 @@ confirmation-milliseconds: 10000
 
 # 传送等待秒数。
 # 等待时移动将取消传送。
-# jiujiuwarps.delay-bypass权限可跳过等待。
+# jjwarp.delay-bypass权限可跳过等待。
 teleport-delay-seconds: 3
 
 warp-description:
@@ -227,3 +227,4 @@ performance:
   gui-queue-capacity: 256
   # 请求过多时的彩色玩家提示。
   busy-message: "&c操作繁忙，请稍后再试。"
+

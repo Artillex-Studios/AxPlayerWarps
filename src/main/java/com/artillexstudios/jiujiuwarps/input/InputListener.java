@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.INPUT;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.INPUT;
 
 public class InputListener implements Listener {
     public static Map<Player, Consumer<String>> inputPlayers = new java.util.concurrent.ConcurrentHashMap<>();

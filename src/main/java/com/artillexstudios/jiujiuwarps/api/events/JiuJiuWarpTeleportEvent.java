@@ -7,18 +7,18 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
-public class JiuJiuWarpsCreateEvent extends Event {
+public class JiuJiuWarpTeleportEvent extends Event {
     private static final HandlerList handlerList = new HandlerList();
     private final Player player;
     private final Warp warp;
-    private final double creationPrice;
+    private final double teleportPrice;
 
-    public JiuJiuWarpsCreateEvent(Player player, Warp warp, double creationPrice) {
+    public JiuJiuWarpTeleportEvent(Player player, Warp warp, double teleportPrice) {
         super(!Bukkit.isPrimaryThread());
 
         this.player = player;
         this.warp = warp;
-        this.creationPrice = creationPrice;
+        this.teleportPrice = teleportPrice;
     }
 
     @NotNull
@@ -39,7 +39,7 @@ public class JiuJiuWarpsCreateEvent extends Event {
         return warp;
     }
 
-    public double getCreationPrice() {
-        return creationPrice;
+    public double getTeleportPrice() {
+        return teleportPrice;
     }
 }

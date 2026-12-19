@@ -7,10 +7,10 @@ import com.artillexstudios.jiujiuwarps.utils.ExpiringIds;
 import com.artillexstudios.axapi.utils.Cooldown;
 import com.artillexstudios.axapi.utils.PaperUtils;
 import com.artillexstudios.axintegrations.types.CurrencyIntegration;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
-import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpsDeleteEvent;
-import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpsPreTeleportEvent;
-import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpsTeleportEvent;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
+import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpDeleteEvent;
+import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpPreTeleportEvent;
+import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpTeleportEvent;
 import com.artillexstudios.jiujiuwarps.category.Category;
 import com.artillexstudios.jiujiuwarps.database.impl.Base;
 import com.artillexstudios.jiujiuwarps.enums.Access;
@@ -37,8 +37,8 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class Warp {
     private volatile Integer id;
@@ -74,7 +74,9 @@ public class Warp {
         this.created = created;
         this.description = description;
         this.name = name;
-        this.location = location.clone();
+        Location storedLocation = location.clone();
+        storedLocation.setWorld(null);
+        this.location = storedLocation;
         this.worldName = worldName;
         this.category = category;
         this.owner = owner;
@@ -93,13 +95,13 @@ public class Warp {
 
     public void setId(int id) {
         this.id = id;
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            favorites = JiuJiuWarps.getDatabase().getFavorites(this);
-            rating = new java.util.concurrent.ConcurrentHashMap<>(JiuJiuWarps.getDatabase().getAllRatings(this));
-            visits = JiuJiuWarps.getDatabase().getVisits(this);
-            uniqueVisits = JiuJiuWarps.getDatabase().getUniqueVisits(this);
-            whitelisted = new java.util.concurrent.CopyOnWriteArrayList<>(JiuJiuWarps.getDatabase().getAccessList(this, AccessList.WHITELIST));
-            blacklisted = new java.util.concurrent.CopyOnWriteArrayList<>(JiuJiuWarps.getDatabase().getAccessList(this, AccessList.BLACKLIST));
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
+            favorites = JiuJiuWarp.getDatabase().getFavorites(this);
+            rating = new java.util.concurrent.ConcurrentHashMap<>(JiuJiuWarp.getDatabase().getAllRatings(this));
+            visits = JiuJiuWarp.getDatabase().getVisits(this);
+            uniqueVisits = JiuJiuWarp.getDatabase().getUniqueVisits(this);
+            whitelisted = new java.util.concurrent.CopyOnWriteArrayList<>(JiuJiuWarp.getDatabase().getAccessList(this, AccessList.WHITELIST));
+            blacklisted = new java.util.concurrent.CopyOnWriteArrayList<>(JiuJiuWarp.getDatabase().getAccessList(this, AccessList.BLACKLIST));
         });
     }
 
@@ -112,19 +114,32 @@ public class Warp {
     }
 
     public Location getLocation() {
-        return location.clone();
+        Location copy = location.clone();
+        if (copy.getWorld() == null) {
+            World world = Bukkit.getWorld(worldName);
+            if (world != null) copy.setWorld(world);
+        }
+        return copy;
     }
 
     public void setLocation(Location location) {
-        this.location = location;
+        Location copy = location.clone();
+        copy.setWorld(null);
+        this.location = copy;
     }
+
+    public double getX() { return location.getX(); }
+    public double getY() { return location.getY(); }
+    public double getZ() { return location.getZ(); }
+    public float getYaw() { return location.getYaw(); }
+    public float getPitch() { return location.getPitch(); }
 
     public String getName() {
         return name;
     }
 
     public boolean setName(String name) {
-        if (JiuJiuWarps.getDatabase().warpExists(name)) return false;
+        if (JiuJiuWarp.getDatabase().warpExists(name)) return false;
         this.name = name;
         return true;
     }
@@ -284,7 +299,7 @@ public class Warp {
 
     public CompletableFuture<Boolean> isDangerous() {
         if (!CONFIG.getBoolean("check-unsafe-warps",true)) return CompletableFuture.completedFuture(false);
-        Location target=location.clone();
+        Location target=getLocation();
         if(target.getWorld()==null) return CompletableFuture.completedFuture(true);
         CompletableFuture<Boolean> result=new CompletableFuture<>();
         target.getWorld().getChunkAtAsync(target).whenComplete((chunk,error) -> {
@@ -302,6 +317,7 @@ public class Warp {
     private final ExpiringIds confirmUnsafe = new ExpiringIds();
     private final ExpiringIds confirmPaid = new ExpiringIds();
     public void clearPlayer(Player player) { confirmUnsafe.remove(player.getUniqueId()); confirmPaid.remove(player.getUniqueId()); }
+    public void dispose() { confirmUnsafe.clear(); confirmPaid.clear(); rating.clear(); whitelisted.clear(); blacklisted.clear(); }
 
     public void teleportPlayer(Player player) {
         if (!Tasks.owns(player)) { Tasks.player(player, () -> teleportPlayer(player)); return; }
@@ -321,14 +337,15 @@ public class Warp {
     public void validateTeleport(Player player, boolean noConfirm, Consumer<Boolean> response) {
         if (!Tasks.owns(player)) { Tasks.player(player, () -> validateTeleport(player,noConfirm,response)); return; }
         if (!player.isOnline()) { response.accept(false); return; }
-        if (!location.isWorldLoaded()) {
+        Location target = getLocation();
+        if (target.getWorld() == null) {
             World world = Bukkit.getWorld(worldName);
             if (world == null) {
                 MESSAGEUTILS.sendLang(player, "errors.invalid-world");
                 response.accept(false);
                 return;
             }
-            location.setWorld(world);
+            target.setWorld(world);
         }
 
         if (player.hasPermission("jiujiuwarps.admin.bypass")) {
@@ -396,13 +413,13 @@ public class Warp {
             if(!valid) { WarpQueue.finish(player); return; }
             boolean paid=!player.getUniqueId().equals(owner) && isPaid();
             var integration=getCurrencyIntegration();
-            var event=new JiuJiuWarpsPreTeleportEvent(player,this,paid?teleportPrice:0);
+            var event=new JiuJiuWarpPreTeleportEvent(player,this,paid?teleportPrice:0);
             Bukkit.getPluginManager().callEvent(event);
             if(event.isCancelled()) { WarpQueue.finish(player); return; }
             double price=event.getTeleportPrice();
             if(!Double.isFinite(price) || price<0) { WarpQueue.finish(player); return; }
-            var paymentSlot=JiuJiuWarps.getThreadedQueue().reserve();
-            var visitSlot=JiuJiuWarps.getThreadedQueue().reserve();
+            var paymentSlot=JiuJiuWarp.getThreadedQueue().reserve();
+            var visitSlot=JiuJiuWarp.getThreadedQueue().reserve();
             if(paymentSlot==null || visitSlot==null) {
                 if(paymentSlot!=null) paymentSlot.close();
                 if(visitSlot!=null) visitSlot.close();
@@ -410,7 +427,14 @@ public class Warp {
                 com.artillexstudios.jiujiuwarps.guis.Admission.busy(player);
                 return;
             }
-            Location destination=location.clone();
+            Location destination=getLocation();
+            if (destination.getWorld() == null) {
+                visitSlot.close();
+                paymentSlot.close();
+                WarpQueue.finish(player);
+                MESSAGEUTILS.sendLang(player, "errors.invalid-world");
+                return;
+            }
             player.closeInventory();
             CompletableFuture<Boolean> payment;
             try { payment=paid && price>0 ? integration.takeBalance(player.getUniqueId(),price) : CompletableFuture.completedFuture(true); }
@@ -424,7 +448,7 @@ public class Warp {
                 CompletableFuture<Void> saved;
                 if(paid && price>0) saved=paymentSlot.submit(()->{
                     synchronized(this) { earnedMoney+=price; }
-                    JiuJiuWarps.getDatabase().updateWarp(this);
+                    JiuJiuWarp.getDatabase().updateWarp(this);
                 });
                 else { paymentSlot.close(); saved=CompletableFuture.completedFuture(null); }
                 saved.whenComplete((ignored,saveError)->{
@@ -436,7 +460,7 @@ public class Warp {
                                 Tasks.player(player,()->MESSAGEUTILS.sendLang(player,"errors.invalid-world"));
                                 return;
                             }
-                            visitSlot.submit(()->JiuJiuWarps.getDatabase().addVisit(player,this));
+                            visitSlot.submit(()->JiuJiuWarp.getDatabase().addVisit(player,this));
                             Tasks.player(player,()->{
                                 MESSAGEUTILS.sendLang(player,"teleport.success",Map.of("%warp%",getName()));
                                 clearPlayer(player);
@@ -444,7 +468,7 @@ public class Warp {
                                     String parsed=PlaceholderHandler.parse(command.replace("%player%",player.getName()),this,player);
                                     Tasks.global(()->Bukkit.dispatchCommand(Bukkit.getConsoleSender(),parsed));
                                 }
-                                Bukkit.getPluginManager().callEvent(new JiuJiuWarpsTeleportEvent(player,this,paid?price:0));
+                                Bukkit.getPluginManager().callEvent(new JiuJiuWarpTeleportEvent(player,this,paid?price:0));
                             }).whenComplete((v,e)->WarpQueue.finish(player));
                         });
                     }).whenComplete((v,e)->{ if(e!=null) { visitSlot.close(); WarpQueue.finish(player); } });
@@ -456,12 +480,12 @@ public class Warp {
     public void delete() {
         Player player = Bukkit.getPlayer(owner);
 
-        JiuJiuWarpsDeleteEvent deleteEvent = new JiuJiuWarpsDeleteEvent(player, this);
+        JiuJiuWarpDeleteEvent deleteEvent = new JiuJiuWarpDeleteEvent(player, this);
         Bukkit.getServer().getPluginManager().callEvent(deleteEvent);
         if (deleteEvent.isCancelled()) return;
 
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            JiuJiuWarps.getDatabase().deleteWarp(this);
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
+            JiuJiuWarp.getDatabase().deleteWarp(this);
             if (player != null) Tasks.player(player, () -> MESSAGEUTILS.sendLang(player, "delete.deleted", Map.of("%warp%", getName())));
         });
     }
@@ -481,7 +505,7 @@ public class Warp {
             withdrawing=true;
             earnedMoney=0;
         }
-        var reservation=JiuJiuWarps.getThreadedQueue().reserve();
+        var reservation=JiuJiuWarp.getThreadedQueue().reserve();
         if(reservation==null) {
             synchronized(this) { earnedMoney+=amount; withdrawing=false; }
             com.artillexstudios.jiujiuwarps.guis.Admission.busy(player); return;
@@ -493,7 +517,7 @@ public class Warp {
             if(error!=null || !Boolean.TRUE.equals(success)) {
                 reservation.close(); synchronized(this) { earnedMoney+=amount; withdrawing=false; } return;
             }
-            reservation.submit(()->JiuJiuWarps.getDatabase().updateWarp(this)).whenComplete((v,e)->{
+            reservation.submit(()->JiuJiuWarp.getDatabase().updateWarp(this)).whenComplete((v,e)->{
                 synchronized(this) { withdrawing=false; }
                 if(e==null) Tasks.player(player,()->MESSAGEUTILS.sendLang(player,"money.got",Map.of("%price%",FormatUtils.formatCurrency(integration,amount))));
             });

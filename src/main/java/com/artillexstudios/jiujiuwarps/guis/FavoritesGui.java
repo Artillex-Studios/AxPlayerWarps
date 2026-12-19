@@ -14,7 +14,7 @@ import com.artillexstudios.axguiframework.item.AxGuiItem;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
 import com.artillexstudios.axguiframework.libs.gui.guis.PaginatedGui;
 import com.artillexstudios.axguiframework.replacements.Replacements;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.user.Users;
 import com.artillexstudios.jiujiuwarps.user.WarpUser;
 import com.artillexstudios.jiujiuwarps.warps.Warp;
@@ -29,13 +29,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
 
 public class FavoritesGui extends GuardedPagedFrame implements LazyPages.Holder {
     private final LazyPages<Warp> lazyPages;
     @Override public LazyPages<Warp> pages() { return lazyPages; }
-    private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/favorites.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/favorites.yml"),
+    private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/favorites.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/favorites.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,

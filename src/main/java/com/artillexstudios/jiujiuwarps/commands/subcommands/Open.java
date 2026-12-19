@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Nullable;
 import revxrsal.commands.exception.CommandErrorException;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
 
 public enum Open {
     INSTANCE;

@@ -1,12 +1,12 @@
 package com.artillexstudios.jiujiuwarps.database.impl;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 
 public class SQLite extends Base {
-    private final String url = String.format("jdbc:sqlite:%s/data.db", JiuJiuWarps.getInstance().getDataFolder());
+    private final String url = String.format("jdbc:sqlite:%s/data.db", JiuJiuWarp.getInstance().getDataFolder());
 
     @Override
     public Connection getConnection() {

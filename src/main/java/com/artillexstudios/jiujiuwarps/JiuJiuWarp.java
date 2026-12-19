@@ -45,6 +45,7 @@ import com.artillexstudios.jiujiuwarps.listeners.WorldListeners;
 import com.artillexstudios.jiujiuwarps.placeholders.WarpPlaceholders;
 import com.artillexstudios.jiujiuwarps.sorting.SortingManager;
 import com.artillexstudios.jiujiuwarps.utils.UpdateNotifier;
+import com.artillexstudios.jiujiuwarps.utils.Tasks;
 import com.artillexstudios.jiujiuwarps.warps.WarpManager;
 import com.artillexstudios.jiujiuwarps.warps.WarpQueue;
 import com.artillexstudios.jiujiuwarps.world.WorldManager;
@@ -52,8 +53,12 @@ import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
-public final class JiuJiuWarps extends AxPlugin {
+public final class JiuJiuWarp extends AxPlugin {
     private static AxPlugin instance;
     private static BoundedTaskQueue threadedQueue;
     private static Database database;
@@ -89,6 +94,7 @@ public final class JiuJiuWarps extends AxPlugin {
     public void enable() {
         new Metrics(this, 21645);
         instance = this;
+        migrateLegacyData();
 
         CONFIG = new Config(new File(getDataFolder(), "config.yml"), getResource("config.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setVersioning(new BasicVersioning("version")).build());
         HOOKS = new Config(new File(getDataFolder(), "hooks.yml"), getResource("hooks.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setVersioning(new BasicVersioning("version")).build());
@@ -96,7 +102,7 @@ public final class JiuJiuWarps extends AxPlugin {
         CURRENCIES = new Config(new File(getDataFolder(), "currencies.yml"), getResource("currencies.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setKeepAll(true).setVersioning(new BasicVersioning("version")).build());
         INPUT = new Config(new File(getDataFolder(), "input.yml"), getResource("input.yml"), GeneralSettings.builder().setUseDefaults(false).build(), LoaderSettings.builder().setAutoUpdate(true).build(), DumperSettings.DEFAULT, UpdaterSettings.builder().setKeepAll(true).setVersioning(new BasicVersioning("version")).build());
 
-        threadedQueue = new BoundedTaskQueue("JiuJiuWarps-Datastore-thread", CONFIG.getInt("performance.database-queue-capacity", 8192), getLogger());
+        threadedQueue = new BoundedTaskQueue("JiuJiuWarp-Datastore-thread", CONFIG.getInt("performance.database-queue-capacity", 8192), getLogger());
 
         GuiLoads.start(CONFIG.getInt("gui-loading-threads", 2), CONFIG.getInt("performance.gui-queue-capacity", 256));
 
@@ -147,21 +153,59 @@ public final class JiuJiuWarps extends AxPlugin {
         metrics = new AxMetrics(this, 17);
         metrics.start();
 
-        Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#44f1d7[JiuJiuWarps] Loaded plugin! Using &f" + database.getType() + " &#44f1d7database to store data!"));
+        Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#44f1d7[JiuJiuWarp] Loaded plugin! Using &f" + database.getType() + " &#44f1d7database to store data!"));
 
         // Upstream update notifications do not apply to this maintained fork.
+    }
+
+    /** 将旧 JiuJiuWarps 的 H2 数据迁移到新插件目录，只在新目录没有数据库时执行。 */
+    private void migrateLegacyData() {
+        File target = getDataFolder();
+        File legacy = new File(target.getParentFile(), "JiuJiuWarps");
+        Path targetPath = target.toPath();
+        if (!legacy.isDirectory() || Files.isRegularFile(targetPath.resolve("data.mv.db"))) return;
+
+        boolean copied = false;
+        for (String name : new String[]{"data.mv.db", "data.trace.db"}) {
+            Path source = legacy.toPath().resolve(name);
+            Path destination = targetPath.resolve(name);
+            if (!Files.isRegularFile(source)) continue;
+            try {
+                Files.createDirectories(targetPath);
+                Files.copy(source, destination, StandardCopyOption.COPY_ATTRIBUTES);
+                copied = true;
+            } catch (IOException error) {
+                getLogger().log(java.util.logging.Level.SEVERE, "迁移旧传送点数据库失败：" + name, error);
+                return;
+            }
+        }
+        if (copied) getLogger().info("已迁移旧 JiuJiuWarps 传送点数据；旧数据目录保持不变。");
     }
 
     public void disable() {
         if (metrics != null) metrics.cancel();
         GuiLifecycle.stop();
         GuiLoads.stop();
+        Tasks.stop();
         WarpQueue.stop();
         Users.clear();
         HeadTextures.clear();
         com.artillexstudios.jiujiuwarps.input.InputListener.inputPlayers.clear();
         GuiUpdater.stop();
-        if (threadedQueue != null) threadedQueue.closeAfterDrain(() -> { if (database != null) database.disable(); WarpManager.clear(); com.artillexstudios.jiujiuwarps.world.WorldManager.getWorlds().clear(); });
+        BoundedTaskQueue queue = threadedQueue;
+        Database databaseToClose = database;
+        if (queue != null) {
+            queue.closeAndAwait(() -> {
+                if (databaseToClose != null) databaseToClose.disable();
+                WarpManager.clear();
+                com.artillexstudios.jiujiuwarps.world.WorldManager.getWorlds().clear();
+            });
+        } else {
+            WarpManager.clear();
+            com.artillexstudios.jiujiuwarps.world.WorldManager.getWorlds().clear();
+        }
+        threadedQueue = null;
+        database = null;
     }
 
     public void updateFlags() {

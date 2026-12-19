@@ -1,6 +1,6 @@
 package com.artillexstudios.jiujiuwarps.database.impl;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import org.h2.jdbc.JdbcConnection;
 
 import java.sql.Connection;
@@ -23,7 +23,7 @@ public class H2 extends Base {
     @Override
     public void setup() {
         try {
-            conn = new H2Connection("jdbc:h2:./" + JiuJiuWarps.getInstance().getDataFolder() + "/data;mode=MySQL", new Properties(), null, null, false);
+            conn = new H2Connection("jdbc:h2:./" + JiuJiuWarp.getInstance().getDataFolder() + "/data;mode=MySQL", new Properties(), null, null, false);
             conn.setAutoCommit(true);
         } catch (Exception e) {
             throw new RuntimeException(e);

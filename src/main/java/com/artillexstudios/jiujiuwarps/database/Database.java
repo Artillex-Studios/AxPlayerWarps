@@ -60,6 +60,9 @@ public interface Database {
 
     int createWarp(OfflinePlayer player, Location location, String warpName);
 
+    /** Creates a warp from immutable coordinate and world-name snapshots. */
+    int createWarp(UUID player, String worldName, Location location, String warpName);
+
     void updateWarp(Warp warp);
 
     void deleteWarp(Warp warp);

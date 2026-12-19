@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.INPUT;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.INPUT;
 
 public class InputManager {
 

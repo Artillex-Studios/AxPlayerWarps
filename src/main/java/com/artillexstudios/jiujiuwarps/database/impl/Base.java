@@ -320,25 +320,20 @@ public class Base implements Database {
 
     public int getWorldId(String world) {
         ThreadUtils.checkNotMain("This method can only be called async!");
-        return getWorldId(Bukkit.getWorld(world));
-    }
-
-    public int getWorldId(World world) {
-        ThreadUtils.checkNotMain("This method can only be called async!");
         try (Connection conn = getConnection(); PreparedStatement stmt = createStatement(conn,
-                "SELECT id FROM jiujiuwarps_worlds WHERE world = ?",
-                world.getName())
-        ) {
+                "SELECT id FROM jiujiuwarps_worlds WHERE world = ?", world)) {
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) return rs.getInt(1);
-                else {
-                    return insert("INSERT INTO jiujiuwarps_worlds (world) VALUES (?)", world.getName());
-                }
+                return insert("INSERT INTO jiujiuwarps_worlds (world) VALUES (?)", world);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
         throw new RuntimeException("World not found!");
+    }
+
+    public int getWorldId(World world) {
+        return getWorldId(world.getName());
     }
 
     @Nullable
@@ -474,13 +469,20 @@ public class Base implements Database {
     @Override
     public int createWarp(OfflinePlayer player, Location l, String warpName) {
         ThreadUtils.checkNotMain("This method can only be called async!");
+        if (l.getWorld() == null) throw new IllegalArgumentException("Warp world is missing");
+        return createWarp(player.getUniqueId(), l.getWorld().getName(), l, warpName);
+    }
+
+    @Override
+    public int createWarp(java.util.UUID player, String worldName, Location l, String warpName) {
+        ThreadUtils.checkNotMain("This method can only be called async!");
         return insert("""
                 INSERT INTO jiujiuwarps_warps
                 (owner_id, world_id, x, y, z, yaw, pitch, name, created)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 getPlayerId(player),
-                getWorldId(l.getWorld()),
+                getWorldId(worldName),
                 l.getX(), l.getY(), l.getZ(), l.getYaw(), l.getPitch(),
                 warpName,
                 System.currentTimeMillis());
@@ -509,12 +511,12 @@ public class Base implements Database {
                 WHERE id = ?
                 """,
                 getPlayerId(warp.getOwner()),
-                getWorldId(warp.getLocation().getWorld()),
-                warp.getLocation().getX(),
-                warp.getLocation().getY(),
-                warp.getLocation().getZ(),
-                warp.getLocation().getYaw(),
-                warp.getLocation().getPitch(),
+                getWorldId(warp.getWorldName()),
+                warp.getX(),
+                warp.getY(),
+                warp.getZ(),
+                warp.getYaw(),
+                warp.getPitch(),
                 warp.getName(),
                 warp.getDescription(),
                 warp.getCategory() == null ? null : getCategoryId(warp.getCategory().raw()),
@@ -897,7 +899,7 @@ public class Base implements Database {
                 while (rs.next()) {
                     String world = getWorldFromId(rs.getInt("world_id"));
                     Location loc = new Location(
-                            Bukkit.getWorld(world),
+                            null,
                             rs.getDouble("x"),
                             rs.getDouble("y"),
                             rs.getDouble("z"),

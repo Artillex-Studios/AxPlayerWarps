@@ -5,14 +5,14 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class MoveListener implements Listener {
 
     @EventHandler
     public void onMove(PlayerMoveEvent event) {
         if (event.getTo() == null) return;
-        if (!WarpQueue.getQueue().containsKey(event.getPlayer())) return;
+        if (!WarpQueue.isQueued(event.getPlayer())) return;
         // using distanceSquared to avoid heavy Math.sqrt call
         if (event.getFrom().distanceSquared(event.getTo()) < 0.005) return;
         WarpQueue.remove(event.getPlayer());

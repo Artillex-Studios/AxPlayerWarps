@@ -13,7 +13,7 @@ import com.artillexstudios.axguiframework.PaginatedGuiFrame;
 import com.artillexstudios.axguiframework.item.AxGuiItem;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
 import com.artillexstudios.axguiframework.replacements.Replacements;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.user.Users;
 import com.artillexstudios.jiujiuwarps.user.WarpUser;
 import com.artillexstudios.jiujiuwarps.warps.Warp;
@@ -28,13 +28,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
 
 public class RecentsGui extends GuardedPagedFrame implements LazyPages.Holder {
     private final LazyPages<Warp> lazyPages;
     @Override public LazyPages<Warp> pages() { return lazyPages; }
-        private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/recents.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/recents.yml"),
+        private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/recents.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/recents.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,
@@ -90,8 +90,8 @@ public class RecentsGui extends GuardedPagedFrame implements LazyPages.Holder {
     public CompletableFuture<Void> load(int requestedPage) {
         var result = new CompletableFuture<Void>();
         long generation = user.nextLoad();
-        try { JiuJiuWarps.getThreadedQueue().submit(() -> {
-            var entries = JiuJiuWarps.getDatabase().getRecentWarps(player);
+        try { JiuJiuWarp.getThreadedQueue().submit(() -> {
+            var entries = JiuJiuWarp.getDatabase().getRecentWarps(player);
             Tasks.player(player, () -> {
                 if (!Users.isCurrent(player,user) || !user.isLatest(generation)) throw new java.util.concurrent.CancellationException();
                 lazyPages.entries(entries, requestedPage);

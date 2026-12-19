@@ -14,7 +14,7 @@ import com.artillexstudios.axguiframework.GuiFrame;
 import com.artillexstudios.axguiframework.actions.GuiActions;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
 import com.artillexstudios.axguiframework.replacements.Replacements;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.input.InputManager;
 import com.artillexstudios.jiujiuwarps.user.Users;
 import com.artillexstudios.jiujiuwarps.user.WarpUser;
@@ -25,11 +25,11 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class RateWarpGui extends GuardedGuiFrame<Gui> {
-    private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/rate-warp.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/rate-warp.yml"),
+    private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/rate-warp.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/rate-warp.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,
@@ -72,12 +72,12 @@ public class RateWarpGui extends GuardedGuiFrame<Gui> {
             boolean isFavorite = user.getFavorites().contains(warp);
             createItem("favorite." + (isFavorite ? "favorite" : "not-favorite"), event -> {
                 GuiActions.run(player, this, event, section.getStringList("favorite.actions"));
-                JiuJiuWarps.getThreadedQueue().submit(() -> {
+                JiuJiuWarp.getThreadedQueue().submit(() -> {
                     if (isFavorite) {
-                        JiuJiuWarps.getDatabase().removeFromFavorites(player, warp);
+                        JiuJiuWarp.getDatabase().removeFromFavorites(player, warp);
                         MESSAGEUTILS.sendLang(player, "favorite.remove", Map.of("%warp%", warp.getName()));
                     } else {
-                        JiuJiuWarps.getDatabase().addToFavorites(player, warp);
+                        JiuJiuWarp.getDatabase().addToFavorites(player, warp);
                         MESSAGEUTILS.sendLang(player, "favorite.add", Map.of("%warp%", warp.getName()));
                     }
                     Tasks.player(player, this::open);
@@ -93,8 +93,8 @@ public class RateWarpGui extends GuardedGuiFrame<Gui> {
         createItem("rate", event -> {
             GuiActions.run(player, this, event, section.getStringList("rate.actions"));
             if (event.isRightClick()) {
-                JiuJiuWarps.getThreadedQueue().submit(() -> {
-                    JiuJiuWarps.getDatabase().removeRating(player, warp);
+                JiuJiuWarp.getThreadedQueue().submit(() -> {
+                    JiuJiuWarp.getDatabase().removeRating(player, warp);
                     MESSAGEUTILS.sendLang(player, "rate.remove");
                     Tasks.player(player, this::open);
                 });
@@ -105,8 +105,8 @@ public class RateWarpGui extends GuardedGuiFrame<Gui> {
                         MESSAGEUTILS.sendLang(player, "errors.not-a-number");
                     } else {
                         int i = Math.clamp(Integer.parseInt(result), 1, 5);
-                        JiuJiuWarps.getThreadedQueue().submit(() -> {
-                            JiuJiuWarps.getDatabase().setRating(player, warp, i);
+                        JiuJiuWarp.getThreadedQueue().submit(() -> {
+                            JiuJiuWarp.getDatabase().setRating(player, warp, i);
                             MESSAGEUTILS.sendLang(player, "rate.add", Map.of("%rating%", "" + i));
                         });
                     }

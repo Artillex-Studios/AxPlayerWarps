@@ -15,7 +15,7 @@ import com.artillexstudios.axguiframework.actions.GuiActions;
 import com.artillexstudios.axguiframework.item.AxGuiItem;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
 import com.artillexstudios.axguiframework.replacements.Replacements;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.database.impl.Base;
 import com.artillexstudios.jiujiuwarps.enums.AccessList;
 import com.artillexstudios.jiujiuwarps.input.InputManager;
@@ -34,13 +34,13 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class WhitelistGui extends GuardedPagedFrame implements LazyPages.Holder {
     private final LazyPages<Base.AccessPlayer> lazyPages;
     @Override public LazyPages<Base.AccessPlayer> pages() { return lazyPages; }
-    private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/whitelist.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/whitelist.yml"),
+    private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/whitelist.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/whitelist.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,
@@ -86,8 +86,8 @@ public class WhitelistGui extends GuardedPagedFrame implements LazyPages.Holder 
         createItem("add", event -> {
             GuiActions.run(player, this, event, section.getStringList("add.actions"));
             if (event.isRightClick() && event.isShiftClick()) {
-                JiuJiuWarps.getThreadedQueue().submit(() -> {
-                    JiuJiuWarps.getDatabase().clearList(warp, accessList);
+                JiuJiuWarp.getThreadedQueue().submit(() -> {
+                    JiuJiuWarp.getDatabase().clearList(warp, accessList);
                     MESSAGEUTILS.sendLang(player, accessList.name().toLowerCase() + ".clear");
                     open();
                 });
@@ -99,12 +99,12 @@ public class WhitelistGui extends GuardedPagedFrame implements LazyPages.Holder 
                     open();
                     return;
                 }
-                JiuJiuWarps.getThreadedQueue().submit(() -> {
-                    UUID uuid = JiuJiuWarps.getDatabase().getUUIDFromName(result);
+                JiuJiuWarp.getThreadedQueue().submit(() -> {
+                    UUID uuid = JiuJiuWarp.getDatabase().getUUIDFromName(result);
                     if (uuid == null) {
                         MESSAGEUTILS.sendLang(player, "errors.player-not-found");
                     } else {
-                        JiuJiuWarps.getDatabase().addToList(warp, accessList, Bukkit.getOfflinePlayer(uuid));
+                        JiuJiuWarp.getDatabase().addToList(warp, accessList, Bukkit.getOfflinePlayer(uuid));
                         MESSAGEUTILS.sendLang(player, accessList.name().toLowerCase() + ".add", Map.of("%player%", result));
                     }
                     Tasks.player(player, this::open);
@@ -138,8 +138,8 @@ public class WhitelistGui extends GuardedPagedFrame implements LazyPages.Holder 
         List<String> lore = new ArrayList<>(GUI.getStringList(accessList.getRoute()+".lore"));
         lore.replaceAll(line -> PlaceholderHandler.parse(line,accessPlayer,player));
         builder.setLore(lore);
-        return new AxGuiItem(builder.get(), event -> Admission.run(player, () -> JiuJiuWarps.getThreadedQueue().submit(() -> {
-            JiuJiuWarps.getDatabase().removeFromList(warp,accessList,Bukkit.getOfflinePlayer(accessPlayer.uuid()));
+        return new AxGuiItem(builder.get(), event -> Admission.run(player, () -> JiuJiuWarp.getThreadedQueue().submit(() -> {
+            JiuJiuWarp.getDatabase().removeFromList(warp,accessList,Bukkit.getOfflinePlayer(accessPlayer.uuid()));
             MESSAGEUTILS.sendLang(player,accessList.name().toLowerCase()+".remove",Map.of("%player%",accessPlayer.name()));
             Tasks.player(player,this::open);
         })));

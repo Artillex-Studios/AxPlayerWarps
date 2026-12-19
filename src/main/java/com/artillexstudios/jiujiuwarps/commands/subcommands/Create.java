@@ -3,9 +3,9 @@ package com.artillexstudios.jiujiuwarps.commands.subcommands;
 import com.artillexstudios.axapi.utils.Cooldown;
 import com.artillexstudios.axintegrations.types.CurrencyIntegration;
 import com.artillexstudios.axintegrations.types.ProtectionIntegration;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
-import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpsCreateEvent;
-import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpsPreCreateEvent;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
+import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpCreateEvent;
+import com.artillexstudios.jiujiuwarps.api.events.JiuJiuWarpPreCreateEvent;
 import com.artillexstudios.jiujiuwarps.enums.Access;
 import com.artillexstudios.jiujiuwarps.user.Users;
 import com.artillexstudios.jiujiuwarps.user.WarpUser;
@@ -21,8 +21,8 @@ import org.bukkit.entity.Player;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public enum Create {
     INSTANCE;
@@ -43,7 +43,10 @@ public enum Create {
         }
 
         Location warpLocation = sender.getLocation();
-        if (SimpleRegex.matches(CONFIG.getStringList("disallowed-worlds"), warpLocation.getWorld().getName())) {
+        String warpWorldName = warpLocation.getWorld().getName();
+        Location databaseLocation = warpLocation.clone();
+        databaseLocation.setWorld(null);
+        if (SimpleRegex.matches(CONFIG.getStringList("disallowed-worlds"), warpWorldName)) {
             MESSAGEUTILS.sendLang(sender, "errors.disallowed-world");
             return;
         }
@@ -94,7 +97,7 @@ public enum Create {
         boolean creationPaid = CONFIG.getBoolean("warp-creation-cost.enabled", false);
         double price = creationPaid ? CONFIG.getDouble("warp-creation-cost.price", 1000) : 0;
 
-        JiuJiuWarpsPreCreateEvent preCreateEvent = new JiuJiuWarpsPreCreateEvent(sender, warp, price);
+        JiuJiuWarpPreCreateEvent preCreateEvent = new JiuJiuWarpPreCreateEvent(sender, warp, price);
         Bukkit.getServer().getPluginManager().callEvent(preCreateEvent);
         if (preCreateEvent.isCancelled()) return;
         price = preCreateEvent.getCreationPrice();
@@ -122,7 +125,7 @@ public enum Create {
                     ));
                     return;
                 }
-                reserved = JiuJiuWarps.getThreadedQueue().reserve();
+                reserved = JiuJiuWarp.getThreadedQueue().reserve();
                 if (reserved == null) { com.artillexstudios.jiujiuwarps.guis.Admission.busy(sender); return; }
 
             }
@@ -130,7 +133,7 @@ public enum Create {
             integration = null;
         }
 
-        if (reserved == null) reserved = JiuJiuWarps.getThreadedQueue().reserve();
+        if (reserved == null) reserved = JiuJiuWarp.getThreadedQueue().reserve();
         if (reserved == null) { com.artillexstudios.jiujiuwarps.guis.Admission.busy(sender); return; }
         if (!claimedNames.add(nameKey)) { reserved.close(); MESSAGEUTILS.sendLang(sender,"errors.name-exists"); return; }
         pending.add(sender.getUniqueId());
@@ -143,13 +146,13 @@ public enum Create {
         future.whenComplete((success,error)->{
             if (error != null || !Boolean.TRUE.equals(success)) { slot.close(); pending.remove(sender.getUniqueId()); claimedNames.remove(nameKey); return; }
             slot.submit(()->{
-                if(JiuJiuWarps.getDatabase().warpExists(warpName)) throw new IllegalStateException("Warp name was claimed during creation");
-                int id=JiuJiuWarps.getDatabase().createWarp(sender,warpLocation,warpName);
+                if(JiuJiuWarp.getDatabase().warpExists(warpName)) throw new IllegalStateException("Warp name was claimed during creation");
+                int id=JiuJiuWarp.getDatabase().createWarp(sender.getUniqueId(), warpWorldName, databaseLocation, warpName);
                 if(id<0) throw new IllegalStateException("Warp creation failed");
                 warp.setId(id);
                 WarpManager.add(warp);
                 com.artillexstudios.jiujiuwarps.utils.Tasks.player(sender,()->{
-                    Bukkit.getPluginManager().callEvent(new JiuJiuWarpsCreateEvent(sender,warp,finalPrice));
+                    Bukkit.getPluginManager().callEvent(new JiuJiuWarpCreateEvent(sender,warp,finalPrice));
                     MESSAGEUTILS.sendLang(sender,"create.created",Map.of("%warp%",warpName,"%price%",FormatUtils.formatCurrency(integration,finalPrice)));
                 });
             }).whenComplete((v,e)->{ pending.remove(sender.getUniqueId()); claimedNames.remove(nameKey); });

@@ -8,17 +8,19 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
-public class JiuJiuWarpsDeleteEvent extends Event implements Cancellable {
+public class JiuJiuWarpPreTeleportEvent extends Event implements Cancellable {
     private static final HandlerList handlerList = new HandlerList();
     private final Player player;
     private final Warp warp;
+    private double teleportPrice;
     private boolean cancelled;
 
-    public JiuJiuWarpsDeleteEvent(Player player, Warp warp) {
+    public JiuJiuWarpPreTeleportEvent(Player player, Warp warp, double teleportPrice) {
         super(!Bukkit.isPrimaryThread());
 
         this.player = player;
         this.warp = warp;
+        this.teleportPrice = teleportPrice;
     }
 
     @NotNull
@@ -37,6 +39,15 @@ public class JiuJiuWarpsDeleteEvent extends Event implements Cancellable {
 
     public Warp getWarp() {
         return warp;
+    }
+
+    public double getTeleportPrice() {
+        return teleportPrice;
+    }
+
+    public void setTeleportPrice(double teleportPrice) {
+        if (this.teleportPrice == 0) throw new IllegalArgumentException("The teleport price of a free warp can't be changed.");
+        this.teleportPrice = teleportPrice;
     }
 
     @Override

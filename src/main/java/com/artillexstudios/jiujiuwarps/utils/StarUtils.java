@@ -1,6 +1,6 @@
 package com.artillexstudios.jiujiuwarps.utils;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
 
 public class StarUtils {
 

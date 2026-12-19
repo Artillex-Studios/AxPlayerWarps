@@ -16,8 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CURRENCIES;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.HOOKS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CURRENCIES;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.HOOKS;
 
 public class HookManager {
     private static final Map<String, CurrencyOptions> currencyOptions = new java.util.concurrent.ConcurrentHashMap<>();

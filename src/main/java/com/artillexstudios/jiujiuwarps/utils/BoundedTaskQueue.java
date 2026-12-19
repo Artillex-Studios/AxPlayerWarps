@@ -21,6 +21,8 @@ public final class BoundedTaskQueue {
     private final int capacity;
     private volatile boolean accepting = true;
     private final ThreadLocal<Reservation> admission = new ThreadLocal<>();
+    private final AtomicBoolean closeStarted = new AtomicBoolean();
+    private final CompletableFuture<Void> closed = new CompletableFuture<>();
 
     public BoundedTaskQueue(String name, int capacity, Logger logger) {
         this.logger = logger;
@@ -97,24 +99,60 @@ public final class BoundedTaskQueue {
 
     public int pending() { return executor.getQueue().size(); }
 
-    public synchronized void closeAfterDrain(Runnable closeDatabase) {
+    private synchronized void stopAccepting() {
         accepting = false;
         if (slots.availablePermits() == capacity) executor.shutdown();
-        Thread closer = new Thread(() -> {
-            try {
-                if (!executor.awaitTermination(Duration.ofSeconds(30).toMillis(), TimeUnit.MILLISECONDS)) {
-                    logger.warning("Database queue is still draining; keeping the database open until accepted writes finish.");
-                    while (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
-                        logger.warning("Waiting for accepted database writes: " + pending());
-                    }
+    }
+
+    private void awaitAndClose(Runnable closeDatabase) {
+        try {
+            if (!executor.awaitTermination(Duration.ofSeconds(30).toMillis(), TimeUnit.MILLISECONDS)) {
+                logger.warning("Database queue is still draining; keeping the database open until accepted writes finish.");
+                while (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
+                    logger.warning("Waiting for accepted database writes: " + pending());
                 }
-                closeDatabase.run();
-            } catch (InterruptedException error) {
-                Thread.currentThread().interrupt();
-                logger.log(Level.SEVERE, "Database drain interrupted; database was not closed under a running writer", error);
             }
-        }, "JiuJiuWarps-database-close");
-        closer.setDaemon(false);
+            closeDatabase.run();
+            closed.complete(null);
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            closed.completeExceptionally(error);
+            logger.log(Level.SEVERE, "Database drain interrupted; database was not closed under a running writer", error);
+        } catch (Throwable error) {
+            closed.completeExceptionally(error);
+            logger.log(Level.SEVERE, "Database close failed", error);
+        }
+    }
+
+    /**
+     * Stops accepting new writes and closes the database after accepted writes finish.
+     * This method is asynchronous and is kept for callers that cannot block their thread.
+     */
+    public void closeAfterDrain(Runnable closeDatabase) {
+        stopAccepting();
+        if (!closeStarted.compareAndSet(false, true)) return;
+        Thread closer = new Thread(() -> {
+            awaitAndClose(closeDatabase);
+        }, "JiuJiuWarp-database-close");
+        closer.setDaemon(true);
         closer.start();
+    }
+
+    /**
+     * Synchronous counterpart used by plugin disable. A hot reload must not return
+     * while the old database connection is still open, otherwise the next instance
+     * can race the old H2 file lock.
+     */
+    public void closeAndAwait(Runnable closeDatabase) {
+        stopAccepting();
+        if (closeStarted.compareAndSet(false, true)) {
+            awaitAndClose(closeDatabase);
+            return;
+        }
+        try {
+            closed.join();
+        } catch (java.util.concurrent.CompletionException error) {
+            logger.log(Level.SEVERE, "Database close failed", error.getCause());
+        }
     }
 }

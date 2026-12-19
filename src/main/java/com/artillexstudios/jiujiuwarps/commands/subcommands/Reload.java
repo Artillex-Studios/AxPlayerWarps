@@ -20,18 +20,18 @@ import org.bukkit.command.CommandSender;
 
 import java.util.Map;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CURRENCIES;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.HOOKS;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.INPUT;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CURRENCIES;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.HOOKS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.INPUT;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public enum Reload {
     INSTANCE;
 
     public void execute(CommandSender sender) {
-        Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#33EEBB[JiuJiuWarps] &#99FFDDReloading configuration..."));
+        Bukkit.getConsoleSender().sendMessage(StringUtils.formatToString("&#33EEBB[JiuJiuWarp] &#99FFDDReloading configuration..."));
         if (!CONFIG.reload()) {
             MESSAGEUTILS.sendLang(sender, "reload.failed", Map.of("%file%", "config.yml"));
             return;

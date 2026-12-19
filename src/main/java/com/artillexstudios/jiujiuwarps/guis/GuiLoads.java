@@ -1,6 +1,6 @@
 package com.artillexstudios.jiujiuwarps.guis;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.user.Users;
 import com.artillexstudios.jiujiuwarps.user.WarpUser;
 import com.artillexstudios.jiujiuwarps.utils.Tasks;
@@ -30,7 +30,7 @@ public final class GuiLoads {
         int count = Math.clamp(threads, 1, 8);
         pool = new ThreadPoolExecutor(count, count, 0, TimeUnit.SECONDS,
                 new ArrayBlockingQueue<>(Math.clamp(capacity, 16, 4096)), job -> {
-                    Thread thread = new Thread(job, "JiuJiuWarps-gui");
+                    Thread thread = new Thread(job, "JiuJiuWarp-gui");
                     thread.setDaemon(true);
                     return thread;
                 }, new ThreadPoolExecutor.AbortPolicy());
@@ -51,13 +51,13 @@ public final class GuiLoads {
             Throwable cause = error;
             while (cause instanceof CompletionException && cause.getCause() != null) cause = cause.getCause();
             if (cause != null && !(cause instanceof CancellationException))
-                JiuJiuWarps.getInstance().getLogger().log(java.util.logging.Level.SEVERE,"GUI load failed",cause);
+                JiuJiuWarp.getInstance().getLogger().log(java.util.logging.Level.SEVERE,"GUI load failed",cause);
         });
         try { pool.execute(load); }
         catch (RejectedExecutionException error) {
             load.cancel(false);
             player.sendMessage(com.artillexstudios.axapi.utils.StringUtils.formatToString(
-                    JiuJiuWarps.CONFIG.getString("performance.busy-message", "&c界面正在加载，请稍后再试。")));
+                    JiuJiuWarp.CONFIG.getString("performance.busy-message", "&c界面正在加载，请稍后再试。")));
         }
         return rendered;
     }

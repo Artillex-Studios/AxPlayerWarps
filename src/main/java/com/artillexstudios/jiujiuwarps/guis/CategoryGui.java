@@ -7,7 +7,7 @@ import com.artillexstudios.axapi.libs.boostedyaml.settings.loader.LoaderSettings
 import com.artillexstudios.axapi.libs.boostedyaml.settings.updater.UpdaterSettings;
 import com.artillexstudios.axguiframework.GuiFrame;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.user.Users;
 import com.artillexstudios.jiujiuwarps.user.WarpUser;
 import net.kyori.adventure.text.Component;
@@ -17,8 +17,8 @@ import java.io.File;
 import com.artillexstudios.jiujiuwarps.utils.Tasks;
 
 public class CategoryGui extends GuardedGuiFrame<Gui> {
-    private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/categories.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/categories.yml"),
+    private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/categories.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/categories.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,

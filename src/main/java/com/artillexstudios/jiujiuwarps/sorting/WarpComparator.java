@@ -33,7 +33,10 @@ public class WarpComparator implements Comparator<Warp> {
     }
 
     private double distance(Warp warp) {
-        if (!origin.getWorld().equals(warp.getLocation().getWorld())) return Double.MAX_VALUE;
-        return origin.distanceSquared(warp.getLocation());
+        if (origin.getWorld() == null || !origin.getWorld().getName().equals(warp.getWorldName())) return Double.MAX_VALUE;
+        double dx = origin.getX() - warp.getX();
+        double dy = origin.getY() - warp.getY();
+        double dz = origin.getZ() - warp.getZ();
+        return dx * dx + dy * dy + dz * dz;
     }
 }

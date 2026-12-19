@@ -1,6 +1,6 @@
 package com.artillexstudios.jiujiuwarps.commands;
 
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.commands.annotations.AllWarps;
 import com.artillexstudios.jiujiuwarps.commands.annotations.OwnWarps;
 import com.artillexstudios.jiujiuwarps.utils.CommandMessages;
@@ -14,14 +14,14 @@ import revxrsal.commands.orphan.Orphans;
 import java.util.Locale;
 import java.util.Map;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class CommandManager {
     private static BukkitCommandHandler handler = null;
 
     public static void load() {
-        handler = BukkitCommandHandler.create(JiuJiuWarps.getInstance());
+        handler = BukkitCommandHandler.create(JiuJiuWarp.getInstance());
 
         handler.getTranslator().add(new CommandMessages());
         handler.setLocale(Locale.of("en", "US"));

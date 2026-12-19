@@ -16,7 +16,7 @@ import com.artillexstudios.axguiframework.item.AxGuiItem;
 import com.artillexstudios.axguiframework.libs.gui.guis.Gui;
 import com.artillexstudios.axguiframework.replacements.Replacements;
 import com.artillexstudios.axguiframework.utils.CooldownManager;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.category.Category;
 import com.artillexstudios.jiujiuwarps.guis.actions.BackAction;
 import com.artillexstudios.jiujiuwarps.guis.actions.CategoryAction;
@@ -41,15 +41,15 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class WarpsGui extends GuardedPagedFrame implements LazyPages.Holder {
     private final LazyPages<Warp> lazyPages;
     @Override public LazyPages<Warp> pages() { return lazyPages; }
-    private static final Config GUI = new Config(new File(JiuJiuWarps.getInstance().getDataFolder(), "guis/warps.yml"),
-            JiuJiuWarps.getInstance().getResource("guis/warps.yml"),
+    private static final Config GUI = new Config(new File(JiuJiuWarp.getInstance().getDataFolder(), "guis/warps.yml"),
+            JiuJiuWarp.getInstance().getResource("guis/warps.yml"),
             GeneralSettings.builder().setUseDefaults(false).build(),
             LoaderSettings.builder().build(),
             DumperSettings.DEFAULT,

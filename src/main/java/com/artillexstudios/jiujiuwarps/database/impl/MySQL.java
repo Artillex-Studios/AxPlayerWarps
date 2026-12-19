@@ -5,7 +5,7 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import java.sql.Connection;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
 
 public class MySQL extends Base {
     private HikariDataSource dataSource;

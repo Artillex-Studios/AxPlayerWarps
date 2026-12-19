@@ -1,6 +1,6 @@
 package com.artillexstudios.jiujiuwarps.utils;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.CONFIG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.CONFIG;
 
 public class WarpNameUtils {
     public enum ValidationResult {

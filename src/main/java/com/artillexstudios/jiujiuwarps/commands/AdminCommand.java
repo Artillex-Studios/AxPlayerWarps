@@ -1,7 +1,7 @@
 package com.artillexstudios.jiujiuwarps.commands;
 
 import com.artillexstudios.axapi.utils.StringUtils;
-import com.artillexstudios.jiujiuwarps.JiuJiuWarps;
+import com.artillexstudios.jiujiuwarps.JiuJiuWarp;
 import com.artillexstudios.jiujiuwarps.commands.annotations.AllWarps;
 import com.artillexstudios.jiujiuwarps.commands.subcommands.Converter;
 import com.artillexstudios.jiujiuwarps.commands.subcommands.Reload;
@@ -20,8 +20,8 @@ import revxrsal.commands.orphan.OrphanCommand;
 
 import java.util.Map;
 
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.LANG;
-import static com.artillexstudios.jiujiuwarps.JiuJiuWarps.MESSAGEUTILS;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.LANG;
+import static com.artillexstudios.jiujiuwarps.JiuJiuWarp.MESSAGEUTILS;
 
 public class AdminCommand implements OrphanCommand {
 
@@ -42,8 +42,8 @@ public class AdminCommand implements OrphanCommand {
     @Subcommand("delete")
     @CommandPermission("jiujiuwarps.admin.delete")
     public void delete(@NotNull CommandSender sender, @AllWarps Warp warp) {
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
-            JiuJiuWarps.getDatabase().deleteWarp(warp);
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
+            JiuJiuWarp.getDatabase().deleteWarp(warp);
             MESSAGEUTILS.sendLang(sender, "admin.deleted", Map.of("%warp%", warp.getName()));
         });
     }
@@ -51,7 +51,7 @@ public class AdminCommand implements OrphanCommand {
     @Subcommand("deleteid")
     @CommandPermission("jiujiuwarps.admin.delete")
     public void deleteId(@NotNull CommandSender sender, int id) {
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
             Warp warp = null;
             for (Warp w : WarpManager.getWarps()) {
                 if (id != w.getId()) continue;
@@ -62,7 +62,7 @@ public class AdminCommand implements OrphanCommand {
                 MESSAGEUTILS.sendLang(sender, "errors.not-found", Map.of("%warp%", String.valueOf(id)));
                 throw new CommandErrorException();
             }
-            JiuJiuWarps.getDatabase().deleteWarp(warp);
+            JiuJiuWarp.getDatabase().deleteWarp(warp);
             MESSAGEUTILS.sendLang(sender, "admin.deleted", Map.of("%warp%", warp.getName()));
         });
     }
@@ -70,11 +70,11 @@ public class AdminCommand implements OrphanCommand {
     @Subcommand("setowner")
     @CommandPermission("jiujiuwarps.admin.setowner")
     public void setOwner(@NotNull CommandSender sender, @AllWarps Warp warp, OfflinePlayer player) {
-        JiuJiuWarps.getThreadedQueue().submit(() -> {
+        JiuJiuWarp.getThreadedQueue().submit(() -> {
             warp.setOwner(player.getUniqueId());
-            JiuJiuWarps.getDatabase().updateWarp(warp);
-            JiuJiuWarps.getDatabase().removeFromList(warp, AccessList.WHITELIST, player);
-            JiuJiuWarps.getDatabase().removeFromList(warp, AccessList.BLACKLIST, player);
+            JiuJiuWarp.getDatabase().updateWarp(warp);
+            JiuJiuWarp.getDatabase().removeFromList(warp, AccessList.WHITELIST, player);
+            JiuJiuWarp.getDatabase().removeFromList(warp, AccessList.BLACKLIST, player);
 
             MESSAGEUTILS.sendLang(sender, "admin.setowner", Map.of("%warp%", warp.getName(), "%player%", player.getName() == null ? "---" : player.getName()));
         });
